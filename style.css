@@ -274,15 +274,14 @@ body {
 .verdict-icon.skip { background: var(--line); color: var(--muted); }
 .r-kanji { font-family: var(--font-jp); font-size: clamp(36px, 10vw, 52px); font-weight: 600; line-height: 1.2; }
 /* top line: kanji with the romaji on its right */
-.r-top { display: flex; justify-content: center; align-items: stretch; column-gap: 14px; }
-/* romaji in a box as tall as the kanji */
+.r-top { display: flex; justify-content: center; align-items: center; column-gap: 14px; }
+/* romaji in a small box, vertically centred next to the kanji */
 .r-top .r-romaji {
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
+  padding: 3px 10px 4px;
   border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
-  border-radius: 10px;
-  font-size: clamp(24px, 7vw, 32px);
+  border-radius: 8px;
+  font-size: clamp(17px, 4.6vw, 20px);
+  line-height: 1.25;
 }
 .r-top + .r-answer { margin-top: 8px; }
 /* hiragana, romaji and meaning on one line with even gaps (wraps on narrow cards) */
