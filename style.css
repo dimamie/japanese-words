@@ -199,7 +199,7 @@ body {
   position: absolute;
   left: calc(100% + 10px);
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateY(3px); /* optical: line up with the middle of the letters */
   width: 30px;
   height: 30px;
   font-size: 16px;
