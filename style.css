@@ -223,7 +223,6 @@ body {
   min-height: 120px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
   margin-bottom: 12px;
 }
 .fc-inner {

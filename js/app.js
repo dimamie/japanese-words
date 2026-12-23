@@ -256,11 +256,10 @@ function renderQuizShell() {
     <div class="action-bar">${actions}</div>`;
   if (mode.flip) return;
 
-  // keep focus (and the phone keyboard) on the input when the button or the card is tapped
-  for (const el of [$('go'), document.querySelector('.flashcard')]) {
-    el.addEventListener('pointerdown', (e) => e.preventDefault());
-    el.addEventListener('mousedown', (e) => e.preventDefault());
-  }
+  // keep focus (and the phone keyboard) on the input when the button is tapped
+  // (not the card: its text stays selectable)
+  $('go').addEventListener('pointerdown', (e) => e.preventDefault());
+  $('go').addEventListener('mousedown', (e) => e.preventDefault());
 
   const input = $('answer');
   // while the answer is shown the typed answer stays as it is (Go / Enter moves on)
@@ -477,6 +476,7 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
+      if (String(window.getSelection())) break; // finishing a text selection, not a tap
       // before answering: Kanji cards just flip, typing modes check whatever is typed (empty = skipped);
       // after: flip back and forth
       if (!quiz.revealed) quiz.mode.flip ? revealCard() : submitAnswer();
