@@ -158,7 +158,8 @@ body {
 }
 .stage-sticky .stage-head { margin-bottom: 0; }
 .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.stage-title { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage-title { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stage-title .chip-select { color: var(--text); }
 .tools { display: flex; gap: 2px; }
 .tool {
   display: grid;

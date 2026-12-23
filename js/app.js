@@ -74,21 +74,25 @@ function renderShell() {
   $('chips').addEventListener('scroll', updateChipsFade, { passive: true });
 }
 
+// mode picker: a native dropdown styled as a chip, shown in the practice header
+function modeSelectHtml() {
+  const mode = currentMode();
+  return `
+    <label class="chip chip-select">
+      <select id="modeSelect" aria-label="Practice mode">
+        ${MODES.map((m) => `<option value="${m.id}" ${m.id === mode.id ? 'selected' : ''}>${m.short}  ${m.label}</option>`).join('')}
+      </select>
+      ${ICONS.chevron}
+    </label>`;
+}
+
 function renderChips({ smooth = false } = {}) {
   const mode = currentMode();
   const best = progress[mode.id] || {};
   const chip = (active, attrs, content) =>
     `<button class="chip ${active ? 'active' : ''}" role="tab" aria-selected="${active}" ${attrs}>${content}</button>`;
 
-  // mode picker: a native dropdown styled as the first chip
-  let html = `
-    <label class="chip chip-select">
-      <select id="modeSelect" aria-label="Practice mode">
-        ${MODES.map((m) => `<option value="${m.id}" ${m.id === mode.id ? 'selected' : ''}>${m.short}  ${m.label}</option>`).join('')}
-      </select>
-      ${ICONS.chevron}
-    </label>
-    <span class="chip-divider" aria-hidden="true"></span>`;
+  let html = '';
   GROUPS.forEach((g, gi) => {
     if (gi > 0) html += '<span class="chip-divider" aria-hidden="true"></span>';
     SETS.forEach((s, i) => {
@@ -234,7 +238,8 @@ function renderQuizShell() {
       <div class="bar" id="bar"></div>
       <div class="stage-head">
         <div class="stage-title muted">
-          <span id="counter"></span> · <button class="link" data-action="restart">Restart</button>
+          ${modeSelectHtml()}
+          <span><span id="counter"></span> · <button class="link" data-action="restart">Restart</button></span>
         </div>
         <div class="tools">
           <button class="tool" data-action="list" aria-label="Word list" title="Word list">${ICONS.list}</button>
