@@ -345,7 +345,7 @@ function feedbackHtml(w) {
         <div class="r-answer">
           <span lang="ja">${kana}</span><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span>
         </div>`}
-      ${w.hasKanji || quiz.mode.flip ? '' : '<div class="r-note muted">usually written in kana only</div>'}
+      ${w.hasKanji || quiz.mode.flip ? '' : '<div class="r-note muted">Kana only</div>'}
     </div>`;
 }
 
