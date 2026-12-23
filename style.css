@@ -179,23 +179,31 @@ body {
 
 /* ---------- answer input ---------- */
 .answer-row { position: relative; display: flex; gap: 8px; }
-/* overlay with the same text metrics as the input: the copy is invisible, the icon follows it */
+/* overlay with the same text metrics as the input: an invisible copy of the typed text is centred
+   exactly like the input's text, and the icon is pinned just past its right edge */
 .typed-mark {
   position: absolute;
   inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
   padding: 10px 12px;
+  font: inherit;
   font-size: 30px;
   pointer-events: none;
   white-space: pre;
 }
 .typed-mark:empty { display: none; }
-.typed-copy { visibility: hidden; }
-/* the icon is positioned after the (invisible) text; push the text left by half the icon so it stays put */
-.typed-mark .verdict-icon { position: static; width: 30px; height: 30px; font-size: 16px; margin-right: -40px; }
+.typed-copy { position: relative; color: transparent; }
+.typed-mark .verdict-icon {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
 .answer-row input {
   flex: 1;
   min-width: 0;
