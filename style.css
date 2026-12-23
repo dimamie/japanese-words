@@ -271,6 +271,7 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .fc-wrap:not(.flip-mode).flipped .fc-prompt { opacity: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-back { pointer-events: auto; opacity: 1; }
 .fc-wrap.instant .fc-prompt, .fc-wrap.instant .fc-back { transition: none; }
+.fc-wrap.leaving .fc-back { opacity: 0; transition: opacity 0.2s ease; }
 .fc-prompt.fade-in { animation: prompt-in 0.4s ease; }
 @keyframes prompt-in { from { opacity: 0; } }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }

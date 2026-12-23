@@ -387,7 +387,22 @@ function submitAnswer() {
 }
 
 function nextWord() {
-  if (!quiz || !quiz.revealed) return;
+  if (!quiz || !quiz.revealed || quiz.leaving) return;
+  // typing modes: fade the answer out first, then show the next word (which fades in)
+  if (!quiz.mode.flip && quiz.queue.length > 1) {
+    quiz.leaving = true;
+    $('card').classList.add('leaving');
+    setTimeout(() => {
+      quiz.leaving = false;
+      $('card')?.classList.remove('leaving');
+      advance();
+    }, 220);
+    return;
+  }
+  advance();
+}
+
+function advance() {
   quiz.queue.shift();
   quiz.revealed = false;
   quiz.typed = '';
@@ -410,7 +425,7 @@ function judgeCard(known) {
   quiz.results.set(quiz.queue[0].id, known);
   // the next card appears front side up without flipping back
   $('card').classList.add('instant');
-  nextWord();
+  advance();
   void $('card').offsetWidth;
   $('card').classList.remove('instant');
 }
