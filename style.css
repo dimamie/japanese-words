@@ -222,8 +222,8 @@ body {
 .flashcard {
   perspective: 1200px;
   /* fixed and moderate, so the input stays above the phone keyboard and Safari doesn't scroll */
-  height: min(22vh, 180px);
-  min-height: 140px;
+  height: min(18vh, 150px);
+  min-height: 120px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;

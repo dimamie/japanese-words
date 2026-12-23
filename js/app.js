@@ -304,7 +304,8 @@ function updateQuiz() {
     input.blur();
   } else {
     input.value = '';
-    if (document.activeElement !== input) input.focus({ preventScroll: true });
+    // no preventScroll: if Safari's keyboard / address bar would cover the input, let it nudge the page
+    if (document.activeElement !== input) input.focus();
   }
 }
 
