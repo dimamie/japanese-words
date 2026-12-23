@@ -317,9 +317,11 @@ function updateQuiz() {
   const input = $('answer');
   // typing modes: the ✓ / ✗ sits right after the typed answer (or alone, when nothing was typed)
   const mark = quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
+  // before answering, a grey ? follows the placeholder (hidden once you start typing)
+  $('typedMark').classList.toggle('shown', quiz.revealed);
   $('typedMark').innerHTML = quiz.revealed
     ? `<span class="typed-copy" lang="${input.lang}">${esc(quiz.typed)}</span><span class="verdict-icon ${mark}" role="img" aria-label="${{ ok: 'Correct', bad: 'Wrong', skip: 'Skipped' }[mark]}">${{ ok: ICONS.check, bad: ICONS.cross, skip: '?' }[mark]}</span>`
-    : '';
+    : `<span class="typed-copy" lang="${input.lang}">${esc(input.placeholder)}</span><span class="verdict-icon skip">?</span>`;
   if (quiz.revealed) {
     input.value = quiz.typed;
     input.blur();
