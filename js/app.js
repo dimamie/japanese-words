@@ -13,7 +13,7 @@ const svg = (paths) =>
 const ICONS = {
   list: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
-  chevron: '<svg class="chip-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  chevron: '<svg class="mode-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
 // some words appear both in a Basics set and in a themed set
@@ -74,11 +74,11 @@ function renderShell() {
   $('chips').addEventListener('scroll', updateChipsFade, { passive: true });
 }
 
-// mode picker: a native dropdown styled as a chip, shown in the practice header
+// mode picker: a plain native dropdown (text + chevron) in the practice header
 function modeSelectHtml() {
   const mode = currentMode();
   return `
-    <label class="chip chip-select">
+    <label class="mode-select">
       <select id="modeSelect" aria-label="Practice mode">
         ${MODES.map((m) => `<option value="${m.id}" ${m.id === mode.id ? 'selected' : ''}>${m.short}  ${m.label}</option>`).join('')}
       </select>

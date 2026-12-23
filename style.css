@@ -115,22 +115,21 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
-/* mode dropdown chip */
-.chip-select { position: relative; padding: 0; font-weight: 600; }
-.chip-select select {
+/* mode dropdown: plain text with a chevron */
+.mode-select { position: relative; display: inline-flex; align-items: center; font-weight: 600; color: var(--text); }
+.mode-select select {
   appearance: none;
   -webkit-appearance: none;
   font: inherit;
   color: inherit;
   background: transparent;
   border: 0;
-  border-radius: 99px;
-  padding: 6px 32px 6px 12px;
+  padding: 4px 22px 4px 0;
   cursor: pointer;
   outline: none;
 }
-.chip-select select:focus-visible { box-shadow: 0 0 0 2px var(--text); }
-.chip-chevron { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+.mode-select select:focus-visible { text-decoration: underline; }
+.mode-chevron { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
 .chip-done { font-size: 12px; font-weight: 700; color: var(--ok); }
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 
@@ -159,7 +158,6 @@ body {
 .stage-sticky .stage-head { margin-bottom: 0; }
 .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .stage-title { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stage-title .chip-select { color: var(--text); }
 .tools { display: flex; gap: 2px; }
 .tool {
   display: grid;
