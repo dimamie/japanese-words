@@ -274,10 +274,20 @@ body {
 .verdict-icon.skip { background: var(--line); color: var(--muted); }
 .r-kanji { font-family: var(--font-jp); font-size: clamp(36px, 10vw, 52px); font-weight: 600; line-height: 1.2; }
 .r-kanji + .r-answer { margin-top: 2px; }
-.r-answer { font-size: clamp(24px, 7vw, 32px); font-weight: 600; line-height: 1.3; }
-.r-romaji { font-family: var(--font); font-weight: 400; color: var(--muted); margin-left: 0.2em; }
+/* hiragana, romaji and meaning on one line with even gaps (wraps on narrow cards) */
+.r-answer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.4em;
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.r-romaji { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--muted); }
 /* meaning sits on the same line, right of the romaji */
-.r-meaning { font-weight: 400; margin-left: 0.4em; } /* same size as the reading line */
+.r-meaning { font-weight: 400; } /* same size as the reading line */
 .r-note { font-size: 14px; margin-top: 4px; }
 
 /* ---------- word lists ---------- */
