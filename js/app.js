@@ -56,6 +56,10 @@ const shuffle = (arr) => {
 const currentMode = () => MODES.find((m) => m.id === settings.mode) || MODES[0];
 const wordsFor = (words, mode) => (mode.needsKanji ? words.filter((w) => w.hasKanji) : words);
 const romajiOf = (w) => toRomaji(w.kana);
+const setQuizView = (on) => {
+  document.documentElement.classList.toggle('quiz-view', on);
+  if (on) window.scrollTo(0, 0); // the practice screen doesn't scroll
+};
 const savedSetIndex = () => Math.max(0, SETS.findIndex((s) => s.id === settings.set));
 
 let selection = { kind: 'set', index: savedSetIndex() }; // or { kind: 'random' }
@@ -155,6 +159,7 @@ function progressHtml() {
 
 // ---------- word list ----------
 function renderList() {
+  setQuizView(false);
   const words = selection.kind === 'set' ? SETS[selection.index].words : quiz.words;
   $('stage').innerHTML = `
     <div class="stage-sticky with-divider">
@@ -185,6 +190,7 @@ function startQuiz(words, title, setIndex = null) {
   const pool = wordsFor(words, mode);
   if (!pool.length) {
     quiz = null;
+    setQuizView(false);
     $('stage').innerHTML = `<p class="empty muted">No words to practice here.</p>`;
     return;
   }
@@ -208,6 +214,7 @@ function startQuiz(words, title, setIndex = null) {
 
 function renderQuizShell() {
   const { mode } = quiz;
+  setQuizView(true);
   const answerRow = `
         <div class="answer-row">
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
@@ -307,7 +314,8 @@ function fitPrompt(prompt) {
   const avail = $('card').clientWidth - 40;
   const text = prompt.textContent;
   const em = prompt.classList.contains('latin') ? text.length * 0.6 : [...text].length;
-  const max = Math.min(120, window.innerWidth * 0.2);
+  const cardHeight = document.querySelector('.flashcard').clientHeight;
+  const max = Math.min(120, window.innerWidth * 0.2, cardHeight * 0.6);
   prompt.style.fontSize = `${Math.max(24, Math.floor(Math.min(max, avail / em)))}px`;
 }
 
@@ -383,6 +391,7 @@ function finishQuiz() {
 }
 
 function renderResults({ score, right, total, missed }) {
+  setQuizView(false);
   const hasNext = selection.kind === 'set' && selection.index < SETS.length - 1;
   $('stage').innerHTML = `
     <div class="results">
@@ -459,6 +468,21 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   nextWord();
 });
+
+// While the phone keyboard is open, the practice screen takes only the space above it
+// (the card shrinks) and Safari's page shift is undone.
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const onViewport = () => {
+    const open = window.innerHeight - vv.height > 150;
+    const root = document.documentElement;
+    root.classList.toggle('kb-open', open);
+    root.style.setProperty('--app-h', open ? `${Math.round(vv.height)}px` : '');
+    if (open && root.classList.contains('quiz-view')) window.scrollTo(0, 0);
+    if (quiz && $('prompt')) fitPrompt($('prompt'));
+  };
+  vv.addEventListener('resize', onViewport);
+}
 
 renderShell();
 
