@@ -416,42 +416,36 @@ function finishQuiz() {
   }
 
   quiz.missed = quiz.words.filter((w) => quiz.results.get(w.id) === false);
-  quiz.summary = { score, right, total, missed: quiz.missed };
+  quiz.summary = { missed: quiz.missed };
   renderChips();
   renderResults(quiz.summary);
 }
 
-function renderResults({ score, right, total, missed }) {
+function renderResults({ missed }) {
   const hasNext = selection.kind === 'set' && selection.index < SETS.length - 1;
+  // every word of the round, not-known ones first
+  const words = [...missed, ...quiz.words.filter((w) => quiz.results.get(w.id))];
   $('stage').innerHTML = `
     <div class="results">
-      <p class="muted">${esc(quiz.title)} · ${quiz.mode.label}</p>
-      <div class="score ${score === 100 ? 'perfect' : ''}">${score}%</div>
-      <div class="tally">
-        <span class="tally-ok"><strong>${right}</strong> known</span>
-        <span class="tally-bad"><strong>${total - right}</strong> not known</span>
-      </div>
-
       <div class="result-actions">
         <button class="btn primary" data-action="restart">Restart</button>
         ${missed.length ? `<button class="btn ghost" data-action="retry-missed">Practice not known (${missed.length})</button>` : ''}
         ${hasNext ? `<button class="btn ghost" data-action="select-set" data-set="${selection.index + 1}">Next set →</button>` : ''}
       </div>
-
-      ${missed.length ? `
-        <h2>Not known</h2>
-        <ul class="word-list">
-          ${missed.map((w) => `
-            <li>
-              <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
-              <span class="wl-text">
-                <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="muted">${esc(romajiOf(w))}</span></span>
-                <span class="wl-meaning">${esc(w.meaning)}</span>
-              </span>
-            </li>`).join('')}
-        </ul>` : '<p class="big-emoji">🎉</p>'}
-
-      <p class="foot muted">Progress is saved in this browser. <button class="link" data-action="reset">Reset progress</button></p>
+      <ul class="word-list">
+        ${words.map((w) => {
+          const known = quiz.results.get(w.id);
+          return `
+          <li>
+            <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
+            <span class="wl-text">
+              <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="muted">${esc(romajiOf(w))}</span></span>
+              <span class="wl-meaning">${esc(w.meaning)}</span>
+            </span>
+            <span class="verdict-icon wl-mark ${known ? 'ok' : 'bad'}" role="img" aria-label="${known ? 'Known' : 'Not known'}">${known ? '✓' : '✗'}</span>
+          </li>`;
+        }).join('')}
+      </ul>
     </div>`;
 }
 
@@ -483,13 +477,6 @@ app.addEventListener('click', (e) => {
       break;
     case 'judge': judgeCard(el.dataset.known === '1'); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
-    case 'reset':
-      if (confirm('Reset all scores?')) {
-        localStorage.removeItem('jw.progress');
-        for (const k of Object.keys(progress)) delete progress[k];
-        renderChips();
-      }
-      break;
   }
 });
 
