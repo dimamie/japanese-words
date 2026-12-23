@@ -518,7 +518,7 @@ app.addEventListener('click', (e) => {
       setTimeout(() => {
         $('card')?.classList.remove('collapsing');
         window.scrollTo({ top: 0, behavior: 'smooth' }); // undo any scroll Safari did anyway
-      }, 400);
+      }, 550);
       break;
     }
     case 'judge': judgeCard(el.dataset.known === '1'); break;

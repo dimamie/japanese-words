@@ -251,14 +251,15 @@ body {
 }
 .fc-back { transform: rotateY(180deg); }
 .fc-prompt { font-family: var(--font-jp); font-weight: 600; line-height: 1.15; white-space: nowrap; }
-.fc-wrap.collapsing .fc-prompt { transition: font-size 0.35s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.fc-wrap.collapsing .fc-prompt { transition: font-size 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
 .fc-prompt.latin { font-family: var(--font); letter-spacing: 0.02em; }
 
 /* Kanji cards: ✗ / ✓ buttons at the bottom (same look as the icons inside the card, larger) */
 .fc-wrap.instant .fc-inner { transition: none; }
 /* no keyboard in this mode, so the card can be much taller; "Type it" animates it down
    to the compact size of the typing modes */
-.flashcard { transition: height 0.35s cubic-bezier(0.3, 0.7, 0.3, 1), min-height 0.35s cubic-bezier(0.3, 0.7, 0.3, 1); }
+/* smooth ease-in-out so the collapse starts and ends gently */
+.flashcard { transition: height 0.5s cubic-bezier(0.65, 0, 0.35, 1), min-height 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
 .fc-wrap.flip-mode .flashcard { height: min(46vh, 380px); min-height: 220px; }
 .fc-wrap.flip-mode.typing .flashcard { height: min(18vh, 150px); min-height: 120px; }
 .flip-area { display: flex; justify-content: center; min-height: 48px; align-items: center; }
