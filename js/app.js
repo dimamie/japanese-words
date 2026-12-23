@@ -225,6 +225,8 @@ function renderQuizShell() {
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
             placeholder="${mode.input === 'kana' ? 'ひらがな' : 'Type romaji'}"
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <!-- after Check: an invisible copy of the typed text, so the ✓ / ✗ can sit right after it -->
+          <div class="typed-mark" id="typedMark" aria-hidden="true"></div>
         </div>`;
   const actions = mode.flip ? `
       <div class="judge">
@@ -313,6 +315,11 @@ function updateQuiz() {
   // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
   // visible; Next focuses it again
   const input = $('answer');
+  // typing modes: the ✓ / ✗ sits right after the typed answer (or alone, when nothing was typed)
+  const mark = quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
+  $('typedMark').innerHTML = quiz.revealed
+    ? `<span class="typed-copy" lang="${input.lang}">${esc(quiz.typed)}</span><span class="verdict-icon ${mark}" role="img" aria-label="${{ ok: 'Correct', bad: 'Wrong', skip: 'Skipped' }[mark]}">${{ ok: ICONS.check, bad: ICONS.cross, skip: '?' }[mark]}</span>`
+    : '';
   if (quiz.revealed) {
     input.value = quiz.typed;
     input.blur();
@@ -342,7 +349,7 @@ function feedbackHtml(w) {
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
   // the icon stays outside .feedback, so only the text slides in
   return `
-    ${state ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
+    ${state && quiz.mode.flip ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
     <div class="feedback">
       ${quiz.mode.flip ? `
         <div class="r-kana-big" lang="ja">${kana}</div>

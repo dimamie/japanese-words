@@ -178,7 +178,26 @@ body {
 .empty { text-align: center; padding: 48px 0; }
 
 /* ---------- answer input ---------- */
-.answer-row { display: flex; gap: 8px; }
+.answer-row { position: relative; display: flex; gap: 8px; }
+/* overlay with the same text metrics as the input: the copy is invisible, the icon follows it */
+.typed-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 30px;
+  pointer-events: none;
+  white-space: pre;
+}
+.typed-mark:empty { display: none; }
+.typed-copy { visibility: hidden; }
+.typed-copy:empty { display: none; }
+/* the icon is positioned after the (invisible) text; push the text left by half the icon so it stays put */
+.typed-mark .verdict-icon { position: static; width: 30px; height: 30px; font-size: 16px; margin-right: -40px; }
+.typed-copy:empty + .verdict-icon { margin-right: 0; }
 .answer-row input {
   flex: 1;
   min-width: 0;
