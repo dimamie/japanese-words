@@ -262,11 +262,11 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .fc-wrap.instant .fc-inner { transition: none; }
 /* typing modes: no flip — the card stays, the prompt slides left and fades out, the answer fades in */
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
-.fc-wrap:not(.flip-mode) .fc-back { transform: none; opacity: 0; pointer-events: none; transition: opacity 0.3s ease 0.15s; }
-.fc-wrap:not(.flip-mode) .fc-prompt { transition: transform 0.35s ease, opacity 0.35s ease; }
+.fc-wrap:not(.flip-mode) .fc-back { transform: none; opacity: 0; pointer-events: none; transition: opacity 0.18s ease 0.08s; }
+.fc-wrap:not(.flip-mode) .fc-prompt { transition: transform 0.2s ease, opacity 0.2s ease; }
 .fc-wrap:not(.flip-mode).flipped .fc-prompt { transform: translateX(-40%); opacity: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-back { opacity: 1; pointer-events: auto; }
-.fc-wrap:not(.flip-mode).flipped .fc-front { visibility: hidden; transition: visibility 0s 0.35s; }
+.fc-wrap:not(.flip-mode).flipped .fc-front { visibility: hidden; transition: visibility 0s 0.2s; }
 .fc-wrap.instant .fc-prompt, .fc-wrap.instant .fc-back { transition: none; }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
 .verdict-icon.judge-btn {
