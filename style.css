@@ -194,11 +194,8 @@ body {
 }
 .typed-mark:empty { display: none; }
 .typed-copy { visibility: hidden; }
-.typed-copy:empty { display: none; }
 /* the icon is positioned after the (invisible) text; push the text left by half the icon so it stays put */
 .typed-mark .verdict-icon { position: static; width: 30px; height: 30px; font-size: 16px; margin-right: -40px; }
-.typed-copy:empty + .verdict-icon { margin-right: 0; }
-.answer-row:has(input:not(:placeholder-shown)) .typed-mark:not(.shown) { display: none; }
 .answer-row input {
   flex: 1;
   min-width: 0;
