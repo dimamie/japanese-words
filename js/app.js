@@ -314,6 +314,7 @@ function updateQuiz() {
 
   // Kanji cards: until "Type it", there's no input — tap flips, then ✗ / ✓ to judge
   const flipping = mode.flip && !quiz.typing;
+  card.classList.toggle('typing', mode.flip && quiz.typing);
   $('typeArea').hidden = flipping;
   if (mode.flip) {
     $('flipArea').hidden = !flipping;
@@ -336,11 +337,10 @@ function updateQuiz() {
 }
 
 // Shrink long prompts so they stay on one line inside the card.
-function fitPrompt(prompt) {
+function fitPrompt(prompt, cardHeight = document.querySelector('.flashcard').clientHeight) {
   const avail = $('card').clientWidth - 40;
   const text = prompt.textContent;
   const em = prompt.classList.contains('latin') ? text.length * 0.6 : [...text].length;
-  const cardHeight = document.querySelector('.flashcard').clientHeight;
   // hiragana prompts are kept smaller than kanji / romaji ones
   const cap = quiz.mode.id === 'kana' ? 60 : 120;
   const max = Math.min(cap, window.innerWidth * 0.2, cardHeight * 0.6);
@@ -508,7 +508,10 @@ app.addEventListener('click', (e) => {
       break;
     case 'type-it':
       quiz.typing = true;
+      $('card').classList.add('collapsing'); // animate the prompt size together with the card height
       updateQuiz();
+      fitPrompt($('prompt'), Math.min(150, window.innerHeight * 0.18)); // size for the compact card
+      setTimeout(() => $('card')?.classList.remove('collapsing'), 400);
       break;
     case 'judge': judgeCard(el.dataset.known === '1'); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
