@@ -361,10 +361,11 @@ function feedbackHtml(w) {
           <span class="r-romaji">${romaji}</span>
         </div>
         <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : `
-        <div class="r-answer">
-          <span lang="ja">${kana}</span><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span>
-        </div>`}
-      ${w.hasKanji || quiz.mode.flip ? '' : '<div class="r-note muted">Kana only</div>'}
+        <div class="r-top kana-only">
+          <span class="r-kana-big" lang="ja">${kana}</span>
+          <span class="r-tag">Kana only</span>
+        </div>
+        <div class="r-answer kana-only"><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span></div>`}
     </div>`;
 }
 
