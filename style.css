@@ -1,0 +1,329 @@
+:root {
+  /* always dark, on a solid black screen */
+  --bg: #000000;
+  --surface: #1c1b1a;
+  --text: #f0ece6;
+  --muted: #9c958d;
+  --line: #2f2d2a;
+  --accent: #0071e3;
+  --accent-text: #ffffff;
+  /* green and red tuned to sit with the blue: teal-leaning green, rose-leaning red */
+  --ok: #34c38f;
+  --ok-bg: color-mix(in srgb, var(--ok) 18%, transparent);
+  --bad: #f2546b;
+  --bad-bg: color-mix(in srgb, var(--bad) 18%, transparent);
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+[lang="ja"] { font-family: var(--font-jp); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+[hidden] { display: none !important; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn.primary { background: var(--accent); color: var(--accent-text); }
+.btn.ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn.ghost:hover { border-color: var(--muted); }
+  .link:hover { color: var(--text); }
+}
+
+/* ---------- top bar: modes + set chips ---------- */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  /* padding, not a margin on .modes: a margin would collapse out of the sticky bar */
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0 12px;
+  padding: 3px;
+  background: var(--line);
+  border-radius: 12px;
+}
+.mode {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); cursor: default; }
+.mode-short { font-size: 15px; font-weight: 700; }
+.mode-label { font-size: 11px; }
+
+.chips {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 14px 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.chips::-webkit-scrollbar { display: none; }
+/* fade out at the right edge to hint that the row scrolls (removed once scrolled to the end) */
+.chips {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.chips.at-end { -webkit-mask-image: none; mask-image: none; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+.chip-done { font-size: 12px; font-weight: 700; color: var(--ok); }
+.chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
+
+/* ---------- stage ---------- */
+.stage { max-width: 560px; margin: 0 auto; padding: 14px 12px calc(88px + env(safe-area-inset-bottom)); }
+/* progress + counter row: sticks under the top bar (negative margins cover the stage padding) */
+.stage-sticky {
+  position: sticky;
+  top: var(--topbar-h, 0px);
+  z-index: 5;
+  margin: -14px -12px 0;
+  padding: 14px 12px 12px;
+  background: var(--bg);
+}
+/* word list: a sticky divider above the first word, same width as the dividers between words */
+.stage-sticky.with-divider { padding-bottom: 4px; }
+.stage-sticky.with-divider::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+.stage-sticky .stage-head { margin-bottom: 0; }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.stage-title { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { display: flex; gap: 2px; }
+.tool {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .tool:hover { background: var(--surface); color: var(--text); }
+}
+.bar { height: 6px; margin-bottom: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--text); border-radius: 99px; transition: width 0.3s ease; }
+.empty { text-align: center; padding: 48px 0; }
+
+/* ---------- answer input ---------- */
+.answer-row { display: flex; gap: 8px; }
+.answer-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 30px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  outline: none;
+}
+/* disabled while the answer is shown: keep the typed answer readable */
+.answer-row input:disabled { opacity: 1; color: var(--text); -webkit-text-fill-color: var(--text); }
+/* placeholder looks the same whether the input is enabled or disabled */
+.answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
+/* Check / Next: pinned to the bottom, lifted above the phone keyboard (--kb is set in app.js) */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--kb, 0px);
+  z-index: 10;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.kb-open .action-bar { padding-bottom: 8px; }
+.action-bar .btn { display: block; width: 100%; max-width: 536px; margin: 0 auto; font-size: 17px; padding: 13px 16px; }
+
+/* ---------- flashcard ---------- */
+.fc-wrap { text-align: center; }
+.flashcard {
+  perspective: 1200px;
+  height: min(30vh, 230px);
+  min-height: 180px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  margin-bottom: 12px;
+}
+.fc-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.fc-wrap.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  overflow: auto;
+}
+.fc-back { transform: rotateY(180deg); }
+.fc-prompt { font-family: var(--font-jp); font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.fc-prompt.latin { font-family: var(--font); letter-spacing: 0.02em; }
+
+/* back of the card */
+.verdict-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+.verdict-icon.ok { background: var(--ok-bg); color: var(--ok); }
+.verdict-icon.bad { background: var(--bad-bg); color: var(--bad); }
+.verdict-icon.skip { background: var(--line); color: var(--muted); }
+.r-kanji { font-family: var(--font-jp); font-size: clamp(44px, 13vw, 64px); font-weight: 600; line-height: 1.2; }
+.r-kanji + .r-answer { margin-top: 10px; }
+.r-answer { font-size: clamp(24px, 7vw, 32px); font-weight: 600; line-height: 1.3; }
+.r-romaji { font-family: var(--font); font-weight: 400; color: var(--muted); margin-left: 0.2em; }
+.r-meaning { font-size: 19px; margin-top: 14px; line-height: 1.35; }
+.r-note { font-size: 14px; margin-top: 4px; }
+
+/* ---------- word lists ---------- */
+.word-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.word-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.word-list li:last-child { border-bottom: 0; }
+.wl-kanji { flex: none; min-width: 3.2em; font-size: 22px; font-weight: 600; }
+.wl-text { display: flex; flex-direction: column; min-width: 0; }
+.wl-read { font-size: 16px; }
+.wl-read .muted { font-size: 13px; margin-left: 4px; }
+.wl-meaning { font-size: 14px; color: var(--muted); }
+
+/* ---------- results ---------- */
+.results { text-align: center; }
+.score { font-size: 64px; font-weight: 800; color: var(--accent); line-height: 1.1; margin-top: 4px; }
+.score.perfect { color: var(--ok); }
+.results h2 { font-size: 16px; margin: 24px 0 8px; text-align: left; }
+.tally { display: flex; justify-content: center; gap: 18px; font-size: 15px; margin-top: 4px; }
+.tally strong { font-size: 18px; }
+.tally-ok { color: var(--ok); }
+.tally-bad { color: var(--bad); }
+.big-emoji { font-size: 44px; margin: 12px 0; }
+.result-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.foot { font-size: 13px; margin-top: 28px; }
+
+/* ---------- larger screens ---------- */
+@media (min-width: 640px) {
+  .top-bar { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .modes { max-width: 560px; margin: 0 auto; }
+  .mode { flex-direction: row; justify-content: center; gap: 8px; padding: 8px; }
+  .mode-label { font-size: 13px; }
+  .chips { max-width: 980px; margin: 0 auto; padding: 16px 16px; }
+  .stage { padding-top: 24px; }
+  .stage-sticky { margin-top: -24px; padding-top: 24px; }
+  .flashcard { height: 230px; }
+  .result-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
