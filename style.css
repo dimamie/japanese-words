@@ -276,7 +276,7 @@ body {
 /* top line: kanji with the romaji on its right */
 .r-top { display: flex; justify-content: center; align-items: baseline; column-gap: 14px; }
 .r-top .r-romaji { font-size: clamp(24px, 7vw, 32px); }
-.r-top + .r-answer { margin-top: 2px; }
+.r-top + .r-answer { margin-top: 8px; }
 /* hiragana, romaji and meaning on one line with even gaps (wraps on narrow cards) */
 .r-answer {
   display: flex;
