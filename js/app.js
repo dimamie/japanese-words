@@ -15,6 +15,9 @@ const svg = (paths) =>
 const ICONS = {
   list: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  // verdict marks: drawn, so they look the same in every browser (text ✓ ✗ vary by font); sized by font-size
+  check: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
   chevron: '<svg class="mode-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
@@ -102,7 +105,7 @@ function renderChips({ smooth = false } = {}) {
     SETS.forEach((s, i) => {
       if (s.group !== g.id) return;
       const score = best[s.id];
-      const mark = score === 100 ? '<span class="chip-done">✓</span>' : '';
+      const mark = score === 100 ? `<span class="chip-done">${ICONS.check}</span>` : '';
       html += chip(
         selection.kind === 'set' && selection.index === i,
         `data-action="select-set" data-set="${i}"`,
@@ -226,8 +229,8 @@ function renderQuizShell() {
         </div>`;
   const actions = mode.flip ? `
       <div class="judge">
-        <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">✗</button>
-        <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">✓</button>
+        <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">${ICONS.cross}</button>
+        <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">${ICONS.check}</button>
       </div>` : `
       <button class="btn primary" id="go" data-action="submit">Check</button>`;
 
@@ -325,7 +328,7 @@ function fitPrompt(prompt) {
 
 function feedbackHtml(w) {
   const state = quiz.correct === null ? null : quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
-  const icon = { ok: '✓', bad: '✗', skip: '?' }[state];
+  const icon = { ok: ICONS.check, bad: ICONS.cross, skip: '?' }[state];
   const label = { ok: 'Known', bad: 'Not known', skip: 'Skipped' }[state];
   const kana = w.readings.map(esc).join(' / ');
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
@@ -443,7 +446,7 @@ function renderResults({ missed }) {
               <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="r-romaji wl-romaji">${esc(romajiOf(w))}</span></span>
               <span class="wl-meaning">${esc(w.meaning)}</span>
             </span>
-            <span class="verdict-icon wl-mark ${known ? 'ok' : 'bad'}" role="img" aria-label="${known ? 'Known' : 'Not known'}">${known ? '✓' : '✗'}</span>
+            <span class="verdict-icon wl-mark ${known ? 'ok' : 'bad'}" role="img" aria-label="${known ? 'Known' : 'Not known'}">${known ? ICONS.check : ICONS.cross}</span>
           </li>`;
         }).join('')}
       </ul>

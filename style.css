@@ -127,7 +127,7 @@ body {
   cursor: pointer;
 }
 .mode-select:has(select:focus-visible) .mode-current { text-decoration: underline; }
-.chip-done { font-size: 12px; font-weight: 700; color: var(--ok); }
+.chip-done { font-size: 13px; color: var(--ok); }
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 
 /* ---------- stage ---------- */
@@ -287,6 +287,7 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
   font-weight: 700;
   line-height: 1;
 }
+.verdict-icon .mark, .chip-done .mark { width: 1em; height: 1em; display: block; }
 .verdict-icon.ok { background: var(--ok-bg); color: var(--ok); }
 .verdict-icon.bad { background: var(--bad-bg); color: var(--bad); }
 .verdict-icon.skip { background: var(--line); color: var(--muted); }
