@@ -158,6 +158,164 @@ const BASIC_RAW = [
 話|はなし|talk, story
 物|もの|thing (physical)
 `],
+['People & family 2', `
+私|わたし/わたくし|I, me
+彼|かれ|he; boyfriend
+皆|みんな/みな|everyone
+客|きゃく|guest, customer
+誰|だれ|who
+娘|むすめ|daughter
+夫|おっと|husband
+妻|つま|wife
+親|おや|parent
+係|かかり|person in charge
+`],
+['Body & health', `
+鼻|はな|nose
+歯|は|tooth
+指|ゆび|finger
+首|くび|neck
+肩|かた|shoulder
+髪|かみ|hair
+血|ち|blood
+腕|うで|arm
+腹|はら|belly, stomach
+背|せ|height; back
+骨|ほね|bone
+汗|あせ|sweat
+息|いき|breath
+咳|せき|cough
+熱|ねつ|fever; heat
+薬|くすり|medicine
+命|いのち|life
+涙|なみだ|tears
+`],
+['Home & things', `
+戸|と|door
+鞄|かばん|bag
+傘|かさ|umbrella
+鍵|かぎ|key
+庭|にわ|garden
+壁|かべ|wall
+床|ゆか|floor
+枕|まくら|pillow
+棚|たな|shelf
+鏡|かがみ|mirror
+畳|たたみ|tatami mat
+箸|はし|chopsticks
+靴|くつ|shoes
+袋|ふくろ|bag, sack
+皿|さら|plate, dish
+布|ぬの|cloth
+瓶|びん|bottle
+筆|ふで|writing brush
+階|かい|floor, story (of a building)
+蔵|くら|storehouse
+`],
+['Nature & animals', `
+島|しま|island
+葉|は|leaf
+桜|さくら|cherry blossom
+種|たね|seed
+根|ね|root
+土|つち|soil, earth
+砂|すな|sand
+田|た|rice field
+原|はら|field, plain
+沢|さわ|swamp, marsh
+猿|さる|monkey
+熊|くま|bear
+兎|うさぎ|rabbit
+蛇|へび|snake
+象|ぞう|elephant
+狐|きつね|fox
+鶏|にわとり|chicken (bird)
+豆|まめ|beans
+港|みなと|harbor, port
+鉄|てつ|iron
+`],
+['Places & travel', `
+橋|はし|bridge
+所|ところ|place
+市|し|city
+世|よ|world; society
+寺|てら|temple
+神|かみ|god
+祭|まつり|festival
+宿|やど|lodging, inn
+場|ば|place, spot
+段|だん|step, stair; level
+台|だい|stand, platform
+地|ち|earth, ground
+番|ばん|turn; number (in order)
+船|ふね|ship, boat
+旅|たび|journey
+荷|に|load, cargo
+便|びん|flight; mail
+銀|ぎん|silver
+野|の|field
+会|かい|meeting, party
+`],
+['Ideas & feelings', `
+愛|あい|love
+夢|ゆめ|dream
+恋|こい|romantic love
+恥|はじ|shame
+欲|よく|desire, greed
+感|かん|feeling, sense
+運|うん|luck, fortune
+死|し|death
+美|び|beauty
+悪|あく|evil
+楽|らく|comfort, ease
+変|へん|strange, odd
+元|もと|origin, source
+事|こと|thing (abstract), matter
+方|ほう/かた|direction, side; person (polite)
+数|かず|number, amount
+形|かたち|shape
+光|ひかり|light
+点|てん|point, dot; score
+差|さ|difference
+`],
+['Everyday words', `
+緑|みどり|green
+隣|となり|next to, neighboring
+暇|ひま|free (time)
+文|ぶん|sentence
+語|ご|word; language
+学|がく|learning, study
+質|しつ|quality
+題|だい|title, topic
+法|ほう|law; method
+術|じゅつ|art, technique
+技|わざ|technique, skill
+的|まと|target
+具|ぐ|ingredients, filling
+品|しな|goods, article
+用|よう|business, errand
+束|たば|bundle
+丸|まる|circle
+輪|わ|ring, circle; wheel
+額|がく|frame; amount (of money)
+値|ね|price, value
+`],
+['More basics', `
+生|なま|raw
+飯|めし|meal, cooked rice
+図|ず|figure, diagram
+面|めん|face; mask; surface
+末|すえ|end, tip
+別|べつ|separate, different
+機|き|occasion, chance
+約|やく|approximately
+和|わ|harmony; Japanese style
+丈|たけ|length, height
+並|なみ|average, ordinary
+急|きゅう|sudden; urgent
+曲|きょく|tune, piece of music
+団|だん|group
+`],
 ];
 
 const RAW = [
