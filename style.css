@@ -273,7 +273,10 @@ body {
 .verdict-icon.bad { background: var(--bad-bg); color: var(--bad); }
 .verdict-icon.skip { background: var(--line); color: var(--muted); }
 .r-kanji { font-family: var(--font-jp); font-size: clamp(36px, 10vw, 52px); font-weight: 600; line-height: 1.2; }
-.r-kanji + .r-answer { margin-top: 2px; }
+/* top line: kanji with the romaji on its right */
+.r-top { display: flex; justify-content: center; align-items: baseline; column-gap: 14px; }
+.r-top .r-romaji { font-size: clamp(24px, 7vw, 32px); }
+.r-top + .r-answer { margin-top: 2px; }
 /* hiragana, romaji and meaning on one line with even gaps (wraps on narrow cards) */
 .r-answer {
   display: flex;

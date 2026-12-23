@@ -323,14 +323,20 @@ function feedbackHtml(w) {
   const state = quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
   const icon = { ok: '✓', bad: '✗', skip: '?' }[state];
   const label = { ok: 'Known', bad: 'Not known', skip: 'Skipped' }[state];
+  const kana = w.readings.map(esc).join(' / ');
+  const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
   return `
     <div class="feedback">
       <span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>
-      ${w.hasKanji ? `<div class="r-kanji" lang="ja">${esc(w.kanji)}</div>` : ''}
-      <div class="r-answer">
-        ${w.readings.map((r) => `<span lang="ja">${esc(r)}</span> <span class="r-romaji">${esc(toRomaji(r))}</span>`).join(' / ')}
-        <span class="r-meaning">${esc(w.meaning)}</span>
-      </div>
+      ${w.hasKanji ? `
+        <div class="r-top">
+          <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
+          <span class="r-romaji">${romaji}</span>
+        </div>
+        <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : `
+        <div class="r-answer">
+          <span lang="ja">${kana}</span><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span>
+        </div>`}
       ${w.hasKanji ? '' : '<div class="r-note muted">usually written in kana only</div>'}
       ${w.readings.length > 1 ? '<p class="muted small">Any of the readings is accepted.</p>' : ''}
     </div>`;
