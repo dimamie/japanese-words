@@ -278,9 +278,9 @@ body {
 /* romaji in a small box, vertically centred next to the kanji */
 .r-top .r-romaji {
   padding: 3px 10px 4px;
-  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--muted) 65%, transparent);
   border-radius: 8px;
-  font-size: clamp(17px, 4.6vw, 20px);
+  font-size: clamp(19px, 5.2vw, 23px);
   line-height: 1.25;
 }
 .r-top + .r-answer { margin-top: 8px; }
