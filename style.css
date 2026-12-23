@@ -31,7 +31,6 @@ body {
 
 [lang="ja"] { font-family: var(--font-jp); }
 .muted { color: var(--muted); }
-.small { font-size: 13px; }
 [hidden] { display: none !important; }
 
 /* ---------- buttons ---------- */
