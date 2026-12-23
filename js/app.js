@@ -218,7 +218,7 @@ function renderQuizShell() {
   const answerRow = `
         <div class="answer-row">
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
-            placeholder="${mode.input === 'kana' ? 'ひらがな' : 'romaji'}"
+            placeholder="${mode.input === 'kana' ? 'ひらがな' : 'Type romaji'}"
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
         </div>`;
 
