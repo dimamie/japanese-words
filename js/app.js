@@ -79,10 +79,11 @@ function modeSelectHtml() {
   const mode = currentMode();
   return `
     <label class="mode-select">
+      <span class="mode-current">${mode.short}  ${mode.label}</span>${ICONS.chevron}
+      <!-- invisible native select on top: opens the system picker, but the label above sets the width -->
       <select id="modeSelect" aria-label="Practice mode">
         ${MODES.map((m) => `<option value="${m.id}" ${m.id === mode.id ? 'selected' : ''}>${m.short}  ${m.label}</option>`).join('')}
       </select>
-      ${ICONS.chevron}
     </label>`;
 }
 

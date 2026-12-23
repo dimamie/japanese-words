@@ -115,21 +115,19 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
-/* mode dropdown: plain text with a chevron */
-.mode-select { position: relative; display: inline-flex; align-items: center; font-weight: 600; color: var(--text); }
+/* mode dropdown: plain text with a chevron right after it */
+.mode-select { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; font-weight: 600; color: var(--text); cursor: pointer; }
+.mode-current { white-space: pre; }
+.mode-chevron { flex: none; color: var(--muted); }
 .mode-select select {
-  appearance: none;
-  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
   font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  padding: 4px 22px 4px 0;
   cursor: pointer;
-  outline: none;
 }
-.mode-select select:focus-visible { text-decoration: underline; }
-.mode-chevron { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+.mode-select:has(select:focus-visible) .mode-current { text-decoration: underline; }
 .chip-done { font-size: 12px; font-weight: 700; color: var(--ok); }
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 
