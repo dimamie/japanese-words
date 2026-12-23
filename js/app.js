@@ -180,7 +180,7 @@ function renderList() {
           <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
           <span class="wl-text">
             <span class="wl-read"><span lang="ja">${w.readings.map(esc).join(' / ')}</span>
-              <span class="muted">${w.readings.map((r) => esc(toRomaji(r))).join(' / ')}</span></span>
+              <span class="r-romaji wl-romaji">${w.readings.map((r) => esc(toRomaji(r))).join(' / ')}</span></span>
             <span class="wl-meaning">${esc(w.meaning)}</span>
           </span>
         </li>`).join('')}
@@ -438,7 +438,7 @@ function renderResults({ missed }) {
           <li>
             <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
             <span class="wl-text">
-              <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="muted">${esc(romajiOf(w))}</span></span>
+              <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="r-romaji wl-romaji">${esc(romajiOf(w))}</span></span>
               <span class="wl-meaning">${esc(w.meaning)}</span>
             </span>
             <span class="verdict-icon wl-mark ${known ? 'ok' : 'bad'}" role="img" aria-label="${known ? 'Known' : 'Not known'}">${known ? '✓' : '✗'}</span>
