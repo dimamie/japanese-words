@@ -254,7 +254,13 @@ body {
 
 /* Kanji cards: no keyboard, so the card is much taller; ✗ / ✓ buttons at the bottom
    (same look as the icons inside the card, larger) */
-.fc-wrap.flip-mode .flashcard { height: min(46vh, 380px); min-height: 220px; }
+/* the whole screen is a column: the card fills the space between the progress row and the buttons */
+body:has(.flip-mode) #app { display: flex; flex-direction: column; height: 100dvh; }
+body:has(.flip-mode) .stage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.fc-wrap.flip-mode { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fc-wrap.flip-mode .flashcard { flex: 1; height: auto; min-height: 160px; margin-bottom: 32px; }
+/* the buttons sit in the column (not fixed), exactly 32px under the card */
+body:has(.flip-mode) .action-bar { position: static; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fc-wrap.instant .fc-inner { transition: none; }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
 .verdict-icon.judge-btn {
