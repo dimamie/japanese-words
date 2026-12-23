@@ -297,10 +297,15 @@ function updateQuiz() {
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
   $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
-  // the input keeps focus the whole time, so the phone keyboard stays open between words
-  if (quiz.revealed) input.value = quiz.typed;
-  else input.value = '';
-  if (document.activeElement !== input) input.focus({ preventScroll: true });
+  // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
+  // visible; Next focuses it again
+  if (quiz.revealed) {
+    input.value = quiz.typed;
+    input.blur();
+  } else {
+    input.value = '';
+    if (document.activeElement !== input) input.focus({ preventScroll: true });
+  }
 }
 
 // Shrink long prompts so they stay on one line inside the card.
