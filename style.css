@@ -266,10 +266,10 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 /* the answer slides in from the right while it fades in */
 .fc-wrap:not(.flip-mode) .fc-back .feedback { transform: translateX(40%); transition: transform 0.2s ease 0.08s; }
 .fc-wrap:not(.flip-mode).flipped .fc-back .feedback { transform: none; }
-.fc-wrap:not(.flip-mode) .fc-prompt { transition: transform 0.2s ease, opacity 0.2s ease; }
+.fc-wrap:not(.flip-mode) .fc-prompt { transition: transform 0.3s ease, opacity 0.3s ease; }
 .fc-wrap:not(.flip-mode).flipped .fc-prompt { transform: translateX(-40%); opacity: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-back { opacity: 1; pointer-events: auto; }
-.fc-wrap:not(.flip-mode).flipped .fc-front { visibility: hidden; transition: visibility 0s 0.2s; }
+.fc-wrap:not(.flip-mode).flipped .fc-front { visibility: hidden; transition: visibility 0s 0.3s; }
 .fc-wrap.instant .fc-prompt, .fc-wrap.instant .fc-back, .fc-wrap.instant .feedback { transition: none; }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
 .verdict-icon.judge-btn {
