@@ -477,10 +477,9 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
-      if (String(window.getSelection())) break; // finishing a text selection, not a tap
-      // before answering: Kanji cards just flip, typing modes check whatever is typed (empty = skipped);
-      // after: flip back and forth
-      if (!quiz.revealed) quiz.mode.flip ? revealCard() : submitAnswer();
+      // only Kanji cards flip by tapping; typing modes use Check / Go
+      if (!quiz.mode.flip || String(window.getSelection())) break; // (or finishing a text selection)
+      if (!quiz.revealed) revealCard();
       else { quiz.showFront = !quiz.showFront; updateQuiz(); }
       break;
     case 'judge': judgeCard(el.dataset.known === '1'); break;
