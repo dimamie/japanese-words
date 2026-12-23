@@ -266,8 +266,8 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
 /* the fade is on .fc-back itself (it always exists; its content is re-created on each answer, and
    freshly created elements wouldn't animate) */
-.fc-wrap:not(.flip-mode) .fc-back { transform: none; background: none; pointer-events: none; opacity: 0; transition: opacity 0.4s ease 0.2s; }
-.fc-wrap:not(.flip-mode) .fc-prompt { transition: opacity 0.35s ease; }
+.fc-wrap:not(.flip-mode) .fc-back { transform: none; background: none; pointer-events: none; opacity: 0; transition: opacity 0.3s ease 0.12s; }
+.fc-wrap:not(.flip-mode) .fc-prompt { transition: opacity 0.25s ease; }
 .fc-wrap:not(.flip-mode).flipped .fc-prompt { opacity: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-back { pointer-events: auto; opacity: 1; }
 .fc-wrap.instant .fc-prompt, .fc-wrap.instant .fc-back { transition: none; }
