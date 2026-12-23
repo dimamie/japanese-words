@@ -332,7 +332,7 @@ function feedbackHtml(w) {
   return `
     <div class="feedback">
       ${state ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
-      ${w.hasKanji ? `
+      ${w.hasKanji && !quiz.mode.flip ? `
         <div class="r-top">
           <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
           <span class="r-romaji">${romaji}</span>
@@ -341,7 +341,7 @@ function feedbackHtml(w) {
         <div class="r-answer">
           <span lang="ja">${kana}</span><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span>
         </div>`}
-      ${w.hasKanji ? '' : '<div class="r-note muted">usually written in kana only</div>'}
+      ${w.hasKanji || quiz.mode.flip ? '' : '<div class="r-note muted">usually written in kana only</div>'}
       ${w.readings.length > 1 ? '<p class="muted small">Any of the readings is accepted.</p>' : ''}
     </div>`;
 }

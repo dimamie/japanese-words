@@ -318,6 +318,8 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 /* meaning sits on the same line, right of the romaji */
 .r-meaning { font-weight: 400; } /* same size as the reading line */
 .r-note { font-size: 14px; margin-top: 4px; }
+/* Kanji cards: the kanji is on the front, so the back shows just hiragana, romaji and meaning, larger */
+.flip-mode .r-answer { flex-direction: column; align-items: center; row-gap: 6px; font-size: clamp(30px, 9vw, 44px); }
 
 /* ---------- word lists ---------- */
 .word-list {
