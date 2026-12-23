@@ -295,7 +295,11 @@ function updateQuiz() {
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
 
+  // typing modes: a new word appears without animating back in (tapping to see the front again does animate)
+  const newWord = !quiz.revealed && !mode.flip;
+  if (newWord) $('card').classList.add('instant');
   $('card').classList.toggle('flipped', quiz.revealed && !quiz.showFront);
+  if (newWord) { void $('card').offsetWidth; $('card').classList.remove('instant'); }
   $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
   if (mode.flip) return;
 
