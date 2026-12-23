@@ -56,10 +56,6 @@ const shuffle = (arr) => {
 const currentMode = () => MODES.find((m) => m.id === settings.mode) || MODES[0];
 const wordsFor = (words, mode) => (mode.needsKanji ? words.filter((w) => w.hasKanji) : words);
 const romajiOf = (w) => toRomaji(w.kana);
-const setQuizView = (on) => {
-  document.documentElement.classList.toggle('quiz-view', on);
-  if (on) window.scrollTo(0, 0); // the practice screen doesn't scroll
-};
 const savedSetIndex = () => Math.max(0, SETS.findIndex((s) => s.id === settings.set));
 
 let selection = { kind: 'set', index: savedSetIndex() }; // or { kind: 'random' }
@@ -159,7 +155,6 @@ function progressHtml() {
 
 // ---------- word list ----------
 function renderList() {
-  setQuizView(false);
   const words = selection.kind === 'set' ? SETS[selection.index].words : quiz.words;
   $('stage').innerHTML = `
     <div class="stage-sticky with-divider">
@@ -190,7 +185,6 @@ function startQuiz(words, title, setIndex = null) {
   const pool = wordsFor(words, mode);
   if (!pool.length) {
     quiz = null;
-    setQuizView(false);
     $('stage').innerHTML = `<p class="empty muted">No words to practice here.</p>`;
     return;
   }
@@ -214,7 +208,6 @@ function startQuiz(words, title, setIndex = null) {
 
 function renderQuizShell() {
   const { mode } = quiz;
-  setQuizView(true);
   const answerRow = `
         <div class="answer-row">
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
@@ -261,7 +254,6 @@ function renderQuizShell() {
   go.addEventListener('mousedown', (e) => e.preventDefault());
 
   const input = $('answer');
-  input.addEventListener('touchstart', prepareForKeyboard, { passive: true }); // runs before the tap focuses it
   // while the answer is shown the typed answer stays as it is (Go / Enter moves on)
   input.addEventListener('beforeinput', (e) => { if (quiz.revealed) e.preventDefault(); });
   let composing = false;
@@ -308,10 +300,7 @@ function updateQuiz() {
   // the input keeps focus the whole time, so the phone keyboard stays open between words
   if (quiz.revealed) input.value = quiz.typed;
   else input.value = '';
-  if (document.activeElement !== input) {
-    prepareForKeyboard();
-    input.focus({ preventScroll: true });
-  }
+  if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
 // Shrink long prompts so they stay on one line inside the card.
@@ -396,7 +385,6 @@ function finishQuiz() {
 }
 
 function renderResults({ score, right, total, missed }) {
-  setQuizView(false);
   const hasNext = selection.kind === 'set' && selection.index < SETS.length - 1;
   $('stage').innerHTML = `
     <div class="results">
@@ -473,44 +461,6 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   nextWord();
 });
-
-// Phone keyboard: the practice screen should take only the space above it (the card shrinks).
-// Safari decides whether to scroll the page at the moment the input is focused, so the layout is
-// shrunk *before* focusing (using the last seen keyboard height, or a guess the first time) and then
-// corrected to the real height once the keyboard is up.
-const root = document.documentElement;
-const isTouch = window.matchMedia('(pointer: coarse)').matches;
-const vv = window.visualViewport;
-let keyboardHeight = 0; // last seen
-const keyboardIsOpen = () => !!vv && window.innerHeight - vv.height > 150;
-
-function setAppHeight(px) {
-  root.classList.toggle('kb-open', px != null);
-  root.style.setProperty('--app-h', px != null ? `${Math.round(px)}px` : '');
-  if (quiz && $('prompt')) fitPrompt($('prompt'));
-}
-
-// called from the input's touchstart (event passed) or before a programmatic focus (no event)
-function prepareForKeyboard(event) {
-  if (!isTouch || !vv || keyboardIsOpen()) return;
-  // a programmatic focus only opens the iOS keyboard right after a tap (e.g. on Next)
-  if (!event && navigator.userActivation && !navigator.userActivation.isActive) return;
-  setAppHeight(window.innerHeight - (keyboardHeight || window.screen.height * 0.48));
-  // no keyboard after all (e.g. focus without a tap): go back to full height
-  setTimeout(() => { if (!keyboardIsOpen()) setAppHeight(null); }, 800);
-}
-
-if (vv) {
-  vv.addEventListener('resize', () => {
-    if (keyboardIsOpen()) {
-      keyboardHeight = window.innerHeight - vv.height;
-      setAppHeight(vv.height);
-      if (root.classList.contains('quiz-view')) window.scrollTo(0, 0);
-    } else {
-      setAppHeight(null);
-    }
-  });
-}
 
 renderShell();
 
