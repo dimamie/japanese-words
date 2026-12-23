@@ -347,7 +347,7 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 
 /* ---------- larger screens ---------- */
 @media (min-width: 640px) {
-  .chips { max-width: 980px; margin: 0 auto; padding: 16px 16px; }
+  .chips { padding: 16px 24px; }
   .stage { padding-top: 24px; }
   .stage-sticky { margin-top: -24px; padding-top: 24px; }
   .result-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
