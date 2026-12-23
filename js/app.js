@@ -289,7 +289,7 @@ function liveConvert(input) {
   if (converted !== input.value) input.value = converted;
 }
 
-function updateQuiz() {
+function updateQuiz({ focus = true } = {}) {
   const { mode } = quiz;
   const w = quiz.queue[0];
   const total = quiz.words.length;
@@ -332,7 +332,7 @@ function updateQuiz() {
   } else {
     input.value = '';
     // no preventScroll: if Safari's keyboard / address bar would cover the input, let it nudge the page
-    if (document.activeElement !== input) input.focus();
+    if (focus && document.activeElement !== input) input.focus();
   }
 }
 
@@ -506,13 +506,21 @@ app.addEventListener('click', (e) => {
       else if (!quiz.revealed) submitAnswer();
       else { quiz.showFront = !quiz.showFront; updateQuiz(); }
       break;
-    case 'type-it':
+    case 'type-it': {
       quiz.typing = true;
       $('card').classList.add('collapsing'); // animate the prompt size together with the card height
-      updateQuiz();
+      // focus inside the tap so the phone keyboard opens, but without scrolling: while the card is still
+      // tall Safari would scroll the page to keep the input above the keyboard and push the card off-screen
+      const input = $('answer');
+      updateQuiz({ focus: false });
+      input.focus({ preventScroll: true });
       fitPrompt($('prompt'), Math.min(150, window.innerHeight * 0.18)); // size for the compact card
-      setTimeout(() => $('card')?.classList.remove('collapsing'), 400);
+      setTimeout(() => {
+        $('card')?.classList.remove('collapsing');
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // undo any scroll Safari did anyway
+      }, 400);
       break;
+    }
     case 'judge': judgeCard(el.dataset.known === '1'); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
     case 'reset':
