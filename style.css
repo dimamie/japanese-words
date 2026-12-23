@@ -196,10 +196,6 @@ body {
 .typed-copy { visibility: hidden; }
 /* the icon is positioned after the (invisible) text; push the text left by half the icon so it stays put */
 .typed-mark .verdict-icon { position: static; width: 30px; height: 30px; font-size: 16px; margin-right: -40px; }
-/* empty answer: placeholder fades out, the ? fades in on its own in the centre */
-.answer-row input::placeholder { transition: opacity 0.25s ease; }
-.fc-wrap.skipped .answer-row input::placeholder { opacity: 0; }
-.fc-wrap.skipped .typed-mark .verdict-icon { margin-right: 0; animation: prompt-in 0.3s ease 0.15s both; }
 .answer-row input {
   flex: 1;
   min-width: 0;

@@ -317,11 +317,10 @@ function updateQuiz() {
   const input = $('answer');
   // typing modes: the ✓ / ✗ sits right after the typed answer (or alone, when nothing was typed)
   const mark = quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
-  // after Check with nothing typed, the placeholder fades out and the grey ? fades in alone, centred
-  const skipped = quiz.revealed && !quiz.typed;
-  $('card').classList.toggle('skipped', skipped);
+  // after Check with nothing typed, the grey ? follows the placeholder
+  const shown = quiz.typed || input.placeholder;
   $('typedMark').innerHTML = quiz.revealed
-    ? `${skipped ? '' : `<span class="typed-copy" lang="${input.lang}">${esc(quiz.typed)}</span>`}<span class="verdict-icon ${mark}" role="img" aria-label="${{ ok: 'Correct', bad: 'Wrong', skip: 'Skipped' }[mark]}">${{ ok: ICONS.check, bad: ICONS.cross, skip: '?' }[mark]}</span>`
+    ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}</span><span class="verdict-icon ${mark}" role="img" aria-label="${{ ok: 'Correct', bad: 'Wrong', skip: 'Skipped' }[mark]}">${{ ok: ICONS.check, bad: ICONS.cross, skip: '?' }[mark]}</span>`
     : '';
   if (quiz.revealed) {
     input.value = quiz.typed;
