@@ -116,7 +116,7 @@ body {
 }
 .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
 /* mode dropdown: plain text with a chevron right after it */
-.mode-select { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; font-weight: 600; color: var(--text); cursor: pointer; }
+.mode-select { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 4px 0 0; font-weight: 600; color: var(--text); cursor: pointer; }
 .mode-current { white-space: pre; }
 .mode-chevron { flex: none; color: var(--muted); }
 .mode-select select {
@@ -157,13 +157,13 @@ body {
 .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .stage-title { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tools { display: flex; align-items: center; gap: 2px; }
-.tool-link { font-size: 15px; margin-right: 8px; }
+.tool-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 10px; font-size: 15px; }
 .tool {
   display: grid;
   place-items: center;
   padding: 0;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 10px;
   border: 0;
   background: none;
