@@ -320,9 +320,9 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .r-note { font-size: 14px; margin-top: 4px; }
 /* Kanji cards: the kanji is on the front, so the back shows just hiragana, romaji and meaning, larger */
 /* Kanji cards back: big romaji box on top, hiragana + meaning on one line below */
-.flip-mode .r-romaji { font-size: clamp(30px, 9vw, 42px); padding: 4px 16px 6px; border-radius: 12px; }
+.flip-mode .r-romaji { font-size: clamp(26px, 7.6vw, 36px); padding: 4px 14px 6px; border-radius: 11px; }
 .flip-mode .r-top + .r-answer { margin-top: 14px; }
-.flip-mode .r-answer { font-size: clamp(24px, 7vw, 32px); }
+.flip-mode .r-answer { font-size: clamp(28px, 8vw, 36px); }
 
 /* ---------- word lists ---------- */
 .word-list {
