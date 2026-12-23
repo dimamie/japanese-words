@@ -4,8 +4,8 @@ import { toHiragana, toRomaji, sameKana } from './kana.js';
 const MODES = [
   { id: 'kana', short: 'あ → a', label: 'Type romaji', input: 'romaji' },
   { id: 'romaji', short: 'a → あ', label: 'Type hiragana', input: 'kana' },
-  // flip first and swipe right / left for know / don't know; "Type it" switches a card to typing
-  { id: 'kanji', short: '漢 ⇄ あ', label: 'Kanji cards', input: 'kana', needsKanji: true, swipe: true },
+  // flip first, then ✗ / ✓ for don't know / know; "Type it" switches a card to typing
+  { id: 'kanji', short: '漢 ⇄ あ', label: 'Kanji cards', input: 'kana', needsKanji: true, flip: true },
 ];
 
 // same size and stroke so the list and close icons look alike
@@ -205,7 +205,7 @@ function startQuiz(words, title, setIndex = null) {
     correct: false,
     typed: '',
     showFront: false,     // card mode: flipped back to the kanji after revealing
-    typing: !mode.swipe,  // swipe mode: false until "Type it" is tapped for the current card
+    typing: !mode.flip,  // Kanji cards: false until "Type it" is tapped for the current card
     summary: null,        // set when the round is finished
   };
   sessions.set(sessionKey(), quiz);
@@ -234,10 +234,9 @@ function renderQuizShell() {
           </div>
         </div>
         <div id="typeArea">${answerRow}</div>
-        ${mode.swipe ? `
-        <div class="swipe-area" id="swipeArea">
+        ${mode.flip ? `
+        <div class="flip-area" id="flipArea">
           <button class="link" id="typeIt" data-action="type-it">Type it</button>
-          <p class="swipe-hint muted" id="swipeHint">Swipe → know it · ← don't know</p>
         </div>` : ''}
       </div>`;
 
@@ -255,10 +254,10 @@ function renderQuizShell() {
     ${body}
     <div class="action-bar">
       <button class="btn primary" id="go" data-action="submit">Check</button>
-      ${mode.swipe ? `
+      ${mode.flip ? `
       <div class="judge" id="judge">
-        <button class="btn ghost" data-action="judge" data-known="0">Don't know</button>
-        <button class="btn ghost" data-action="judge" data-known="1">Know it</button>
+        <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">✗</button>
+        <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">✓</button>
       </div>` : ''}
     </div>`;
 
@@ -268,8 +267,6 @@ function renderQuizShell() {
   // tapping the card shouldn't take focus from the input either
   document.querySelector('.flashcard').addEventListener('pointerdown', (e) => e.preventDefault());
   go.addEventListener('mousedown', (e) => e.preventDefault());
-
-  if (mode.swipe) attachSwipe(document.querySelector('.flashcard'));
 
   const input = $('answer');
   // while the answer is shown the typed answer stays as it is (Go / Enter moves on)
@@ -315,18 +312,16 @@ function updateQuiz() {
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
   $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
 
-  // swipe mode: until "Type it", there's no input — tap flips, then swipe (or the buttons) to judge
-  const swiping = mode.swipe && !quiz.typing;
-  $('typeArea').hidden = swiping;
-  if (mode.swipe) {
-    $('swipeArea').hidden = !swiping;
+  // Kanji cards: until "Type it", there's no input — tap flips, then ✗ / ✓ to judge
+  const flipping = mode.flip && !quiz.typing;
+  $('typeArea').hidden = flipping;
+  if (mode.flip) {
+    $('flipArea').hidden = !flipping;
     $('typeIt').hidden = quiz.revealed;
-    $('swipeHint').hidden = !quiz.revealed;
-    $('judge').hidden = !(swiping && quiz.revealed);
-    $('go').hidden = swiping;
-    card.classList.toggle('swipeable', swiping && quiz.revealed);
+    $('judge').hidden = !(flipping && quiz.revealed);
+    $('go').hidden = flipping;
   }
-  if (swiping) { input.blur(); return; }
+  if (flipping) { input.blur(); return; }
 
   // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
   // visible; Next focuses it again
@@ -408,12 +403,12 @@ function nextWord() {
   quiz.revealed = false;
   quiz.typed = '';
   quiz.showFront = false;
-  quiz.typing = !quiz.mode.swipe;
+  quiz.typing = !quiz.mode.flip;
   if (!quiz.queue.length) finishQuiz();
   else updateQuiz();
 }
 
-// swipe mode: flip without typing; the result comes from the swipe / buttons
+// Kanji cards: flip without typing; the result comes from the ✗ / ✓ buttons
 function revealCard() {
   if (!quiz || quiz.revealed) return;
   quiz.revealed = true;
@@ -424,55 +419,12 @@ function revealCard() {
 
 function judgeCard(known) {
   if (!quiz || !quiz.revealed || quiz.typing) return;
-  const card = document.querySelector('.flashcard');
   quiz.results.set(quiz.queue[0].id, known);
-  // fly off in the swipe direction, then show the next card
-  card.style.transition = 'transform 0.25s ease-in, opacity 0.25s ease-in';
-  card.style.transform = `translateX(${known ? 120 : -120}%) rotate(${known ? 12 : -12}deg)`;
-  card.style.opacity = '0';
-  setTimeout(() => {
-    card.style.transition = 'none';
-    card.style.transform = '';
-    card.style.opacity = '';
-    card.classList.remove('to-know', 'to-skip');
-    $('card').classList.add('instant'); // the next card appears front side up without flipping back
-    nextWord();
-    void card.offsetWidth;
-    $('card').classList.remove('instant');
-    card.style.transition = '';
-  }, 250);
-}
-
-// drag the card sideways; past the threshold it counts as know (right) / don't know (left)
-function attachSwipe(card) {
-  let startX = 0, startY = 0, dx = 0, dragging = false;
-  card.addEventListener('pointerdown', (e) => {
-    if (!quiz.revealed || quiz.typing) return;
-    dragging = true; dx = 0;
-    startX = e.clientX; startY = e.clientY;
-    card.setPointerCapture(e.pointerId);
-    card.style.transition = 'none';
-  });
-  card.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    dx = e.clientX - startX;
-    if (Math.abs(dx) < Math.abs(e.clientY - startY) && Math.abs(dx) < 10) return; // vertical move
-    if (Math.abs(dx) > 6) quiz.swipeMoved = true;
-    card.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
-    card.classList.toggle('to-know', dx > 40);
-    card.classList.toggle('to-skip', dx < -40);
-  });
-  const end = () => {
-    if (!dragging) return;
-    dragging = false;
-    const threshold = Math.min(110, card.offsetWidth * 0.28);
-    if (Math.abs(dx) > threshold) { judgeCard(dx > 0); return; }
-    card.style.transition = 'transform 0.2s ease';
-    card.style.transform = '';
-    card.classList.remove('to-know', 'to-skip');
-  };
-  card.addEventListener('pointerup', end);
-  card.addEventListener('pointercancel', end);
+  // the next card appears front side up without flipping back
+  $('card').classList.add('instant');
+  nextWord();
+  void $('card').offsetWidth;
+  $('card').classList.remove('instant');
 }
 
 function finishQuiz() {
@@ -549,8 +501,7 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
-      if (quiz.swipeMoved) { quiz.swipeMoved = false; break; } // the end of a drag, not a tap
-      if (!quiz.revealed && quiz.mode.swipe && !quiz.typing) revealCard();
+      if (!quiz.revealed && quiz.mode.flip && !quiz.typing) revealCard();
       // before answering: check whatever is typed (empty = "I don't know"); after: flip back and forth
       else if (!quiz.revealed) submitAnswer();
       else { quiz.showFront = !quiz.showFront; updateQuiz(); }
@@ -571,9 +522,9 @@ app.addEventListener('click', (e) => {
   }
 });
 
-// swipe mode on a computer: Space / Enter flips, → know it, ← don't know
+// Kanji cards on a computer: Space / Enter flips, → know it, ← don't know
 document.addEventListener('keydown', (e) => {
-  if (!quiz?.mode.swipe || quiz.typing || quiz.summary || !$('card') || e.metaKey || e.ctrlKey) return;
+  if (!quiz?.mode.flip || quiz.typing || quiz.summary || !$('card') || e.metaKey || e.ctrlKey) return;
   if (e.target.closest?.('input, select')) return;
   if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
