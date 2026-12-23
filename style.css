@@ -200,19 +200,18 @@ body {
 /* placeholder looks the same whether the input is enabled or disabled */
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
-/* Check / Next: pinned to the bottom, lifted above the phone keyboard (--kb is set in app.js) */
+/* Check / Next: pinned to the bottom of the screen (the phone keyboard covers it while typing) */
 .action-bar {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: var(--kb, 0px);
+  bottom: 0;
   z-index: 10;
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-.kb-open .action-bar { padding-bottom: 8px; }
 .action-bar .btn { display: block; width: 100%; max-width: 536px; margin: 0 auto; font-size: 17px; padding: 13px 16px; }
 
 /* ---------- flashcard ---------- */

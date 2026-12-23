@@ -460,19 +460,6 @@ document.addEventListener('keydown', (e) => {
   nextWord();
 });
 
-// The phone keyboard covers fixed elements; expose its height so the action bar can sit on top of it.
-if (window.visualViewport) {
-  const vv = window.visualViewport;
-  const updateKeyboard = () => {
-    const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-    document.documentElement.style.setProperty('--kb', `${kb}px`);
-    document.documentElement.classList.toggle('kb-open', kb > 0);
-  };
-  vv.addEventListener('resize', updateKeyboard);
-  vv.addEventListener('scroll', updateKeyboard);
-  updateKeyboard();
-}
-
 renderShell();
 
 // the progress row sticks right under the top bar, so it needs the bar's height
