@@ -334,9 +334,10 @@ function feedbackHtml(w) {
   const label = { ok: 'Known', bad: 'Not known', skip: 'Skipped' }[state];
   const kana = w.readings.map(esc).join(' / ');
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
+  // the icon stays outside .feedback, so only the text slides in
   return `
+    ${state ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
     <div class="feedback">
-      ${state ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
       ${quiz.mode.flip ? `
         <div class="r-kana-big" lang="ja">${kana}</div>
         <div class="r-answer"><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : w.hasKanji ? `
