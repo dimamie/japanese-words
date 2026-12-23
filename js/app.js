@@ -3,10 +3,11 @@ import { toHiragana, toRomaji, sameKana } from './kana.js';
 
 const MODES = [
   { id: 'kana', short: 'あ → a', label: 'Type romaji', input: 'romaji' },
-  { id: 'romaji', short: 'a → あ', label: 'Type hiragana', input: 'kana' },
-  // flip first, then ✗ / ✓ for don't know / know; "Type it" switches a card to typing
-  { id: 'kanji', short: '漢 ⇄ あ', label: 'Kanji cards', input: 'kana', needsKanji: true, flip: true },
+  { id: 'hiragana', short: '漢 → あ', label: 'Type hiragana', input: 'kana', needsKanji: true },
+  // no typing: tap to flip, ✗ / ✓ for don't know / know
+  { id: 'kanji', short: '漢 ⇄ あ', label: 'Kanji cards', needsKanji: true, flip: true },
 ];
+const PROMPT = { kana: (w) => w.kana, hiragana: (w) => w.kanji, kanji: (w) => w.kanji };
 
 // same size and stroke so the list and close icons look alike
 const svg = (paths) =>
@@ -29,7 +30,8 @@ const store = {
   set(key, value) { localStorage.setItem(`jw.${key}`, JSON.stringify(value)); },
 };
 const settings = { mode: 'kana', shuffle: true, set: SETS[0].id, ...store.get('settings', {}) };
-if (settings.mode === 'cards') settings.mode = 'kanji'; // flashcards were merged into the kanji mode
+// older mode ids: flashcards were merged into Kanji cards; romaji → hiragana became kanji → hiragana
+settings.mode = { cards: 'kanji', romaji: 'hiragana' }[settings.mode] ?? settings.mode;
 const progress = store.get('progress', {}); // progress[modeId][setId] = best % known
 // older versions keyed scores by position among the themed sets
 const THEMED = SETS.filter((s) => s.group === 'main');
@@ -204,8 +206,7 @@ function startQuiz(words, title, setIndex = null) {
     revealed: false,
     correct: false,
     typed: '',
-    showFront: false,     // card mode: flipped back to the kanji after revealing
-    typing: !mode.flip,  // Kanji cards: false until "Type it" is tapped for the current card
+    showFront: false,     // flipped back to the front after revealing
     summary: null,        // set when the round is finished
   };
   sessions.set(sessionKey(), quiz);
@@ -215,30 +216,20 @@ function startQuiz(words, title, setIndex = null) {
 
 function renderQuizShell() {
   const { mode } = quiz;
-  const answerRow = `
+  // typing modes: answer input under the card, Check / Next at the bottom;
+  // Kanji cards: no input, ✗ / ✓ at the bottom
+  const answerRow = mode.flip ? '' : `
         <div class="answer-row">
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
             placeholder="${mode.input === 'kana' ? 'ひらがな' : 'Type romaji'}"
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
         </div>`;
-
-  // every mode is a flashcard: the prompt on the front, the answer on the back
-  const body = `
-      <div class="fc-wrap ${mode.flip ? 'flip-mode' : ''}" id="card">
-        <div class="flashcard" data-action="flip" role="button" aria-label="Flip card">
-          <div class="fc-inner">
-            <div class="fc-face fc-front">
-              <div class="fc-prompt ${mode.id === 'romaji' ? 'latin' : ''}" id="prompt"></div>
-            </div>
-            <div class="fc-face fc-back" id="feedback"></div>
-          </div>
-        </div>
-        <div id="typeArea">${answerRow}</div>
-        ${mode.flip ? `
-        <div class="flip-area" id="flipArea">
-          <button class="link" id="typeIt" data-action="type-it">Type it</button>
-        </div>` : ''}
-      </div>`;
+  const actions = mode.flip ? `
+      <div class="judge">
+        <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">✗</button>
+        <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">✓</button>
+      </div>` : `
+      <button class="btn primary" id="go" data-action="submit">Check</button>`;
 
   $('stage').innerHTML = `
     <div class="stage-sticky">
@@ -251,22 +242,23 @@ function renderQuizShell() {
         </div>
       </div>
     </div>
-    ${body}
-    <div class="action-bar">
-      <button class="btn primary" id="go" data-action="submit">Check</button>
-      ${mode.flip ? `
-      <div class="judge" id="judge">
-        <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">✗</button>
-        <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">✓</button>
-      </div>` : ''}
-    </div>`;
+    <div class="fc-wrap ${mode.flip ? 'flip-mode' : ''}" id="card">
+      <div class="flashcard" data-action="flip" role="button" aria-label="Flip card">
+        <div class="fc-inner">
+          <div class="fc-face fc-front"><div class="fc-prompt" id="prompt" lang="ja"></div></div>
+          <div class="fc-face fc-back" id="feedback"></div>
+        </div>
+      </div>
+      ${answerRow}
+    </div>
+    <div class="action-bar">${actions}</div>`;
+  if (mode.flip) return;
 
-  // keep focus (and the phone keyboard) on the input when the button is tapped
-  const go = $('go');
-  go.addEventListener('pointerdown', (e) => e.preventDefault());
-  // tapping the card shouldn't take focus from the input either
-  document.querySelector('.flashcard').addEventListener('pointerdown', (e) => e.preventDefault());
-  go.addEventListener('mousedown', (e) => e.preventDefault());
+  // keep focus (and the phone keyboard) on the input when the button or the card is tapped
+  for (const el of [$('go'), document.querySelector('.flashcard')]) {
+    el.addEventListener('pointerdown', (e) => e.preventDefault());
+    el.addEventListener('mousedown', (e) => e.preventDefault());
+  }
 
   const input = $('answer');
   // while the answer is shown the typed answer stays as it is (Go / Enter moves on)
@@ -289,59 +281,43 @@ function liveConvert(input) {
   if (converted !== input.value) input.value = converted;
 }
 
-function updateQuiz({ focus = true } = {}) {
+function updateQuiz() {
   const { mode } = quiz;
   const w = quiz.queue[0];
-  const total = quiz.words.length;
 
   const fill = $('bar').querySelector('.bar-fill');
-  if (fill) fill.style.width = `${(quiz.results.size / total) * 100}%`; // animates
+  if (fill) fill.style.width = `${(quiz.results.size / quiz.words.length) * 100}%`; // animates
   else $('bar').innerHTML = progressHtml();
 
   const prompt = $('prompt');
-  prompt.textContent = { kana: w.kana, romaji: romajiOf(w), kanji: w.kanji }[mode.id];
-  prompt.lang = mode.id === 'romaji' ? 'en' : 'ja';
+  prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
 
-  const input = $('answer');
-  const card = $('card');
-  card.classList.toggle('ok', quiz.revealed && quiz.correct);
-  card.classList.toggle('bad', quiz.revealed && quiz.correct === false);
-  card.classList.toggle('flipped', quiz.revealed && !quiz.showFront);
+  $('card').classList.toggle('flipped', quiz.revealed && !quiz.showFront);
+  $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
+  if (mode.flip) return;
+
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
-  $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
-
-  // Kanji cards: until "Type it", there's no input — tap flips, then ✗ / ✓ to judge
-  const flipping = mode.flip && !quiz.typing;
-  card.classList.toggle('typing', mode.flip && quiz.typing);
-  $('typeArea').hidden = flipping;
-  if (mode.flip) {
-    $('flipArea').hidden = !flipping;
-    $('typeIt').hidden = quiz.revealed;
-    $('judge').hidden = !flipping;
-    $('go').hidden = flipping;
-  }
-  if (flipping) { input.blur(); return; }
-
   // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
   // visible; Next focuses it again
+  const input = $('answer');
   if (quiz.revealed) {
     input.value = quiz.typed;
     input.blur();
   } else {
     input.value = '';
     // no preventScroll: if Safari's keyboard / address bar would cover the input, let it nudge the page
-    if (focus && document.activeElement !== input) input.focus();
+    if (document.activeElement !== input) input.focus();
   }
 }
 
 // Shrink long prompts so they stay on one line inside the card.
-function fitPrompt(prompt, cardHeight = document.querySelector('.flashcard').clientHeight) {
+function fitPrompt(prompt) {
   const avail = $('card').clientWidth - 40;
-  const text = prompt.textContent;
-  const em = prompt.classList.contains('latin') ? text.length * 0.6 : [...text].length;
-  // hiragana prompts are kept smaller than kanji / romaji ones
+  const cardHeight = document.querySelector('.flashcard').clientHeight;
+  const em = [...prompt.textContent].length;
+  // hiragana prompts are kept smaller than kanji ones
   const cap = quiz.mode.id === 'kana' ? 60 : 120;
   const max = Math.min(cap, window.innerWidth * 0.2, cardHeight * 0.6);
   prompt.style.fontSize = `${Math.max(24, Math.floor(Math.min(max, avail / em)))}px`;
@@ -403,7 +379,6 @@ function nextWord() {
   quiz.revealed = false;
   quiz.typed = '';
   quiz.showFront = false;
-  quiz.typing = !quiz.mode.flip;
   if (!quiz.queue.length) finishQuiz();
   else updateQuiz();
 }
@@ -418,7 +393,7 @@ function revealCard() {
 }
 
 function judgeCard(known) {
-  if (!quiz || quiz.typing) return; // works on either side of the card
+  if (!quiz) return; // works on either side of the card
   quiz.results.set(quiz.queue[0].id, known);
   // the next card appears front side up without flipping back
   $('card').classList.add('instant');
@@ -501,26 +476,11 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
-      if (!quiz.revealed && quiz.mode.flip && !quiz.typing) revealCard();
-      // before answering: check whatever is typed (empty = "I don't know"); after: flip back and forth
-      else if (!quiz.revealed) submitAnswer();
+      // before answering: Kanji cards just flip, typing modes check whatever is typed (empty = skipped);
+      // after: flip back and forth
+      if (!quiz.revealed) quiz.mode.flip ? revealCard() : submitAnswer();
       else { quiz.showFront = !quiz.showFront; updateQuiz(); }
       break;
-    case 'type-it': {
-      quiz.typing = true;
-      $('card').classList.add('collapsing'); // animate the prompt size together with the card height
-      // focus inside the tap so the phone keyboard opens, but without scrolling: while the card is still
-      // tall Safari would scroll the page to keep the input above the keyboard and push the card off-screen
-      const input = $('answer');
-      updateQuiz({ focus: false });
-      input.focus({ preventScroll: true });
-      fitPrompt($('prompt'), Math.min(150, window.innerHeight * 0.18)); // size for the compact card
-      setTimeout(() => {
-        $('card')?.classList.remove('collapsing');
-        window.scrollTo({ top: 0, behavior: 'smooth' }); // undo any scroll Safari did anyway
-      }, 550);
-      break;
-    }
     case 'judge': judgeCard(el.dataset.known === '1'); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
     case 'reset':
@@ -535,7 +495,7 @@ app.addEventListener('click', (e) => {
 
 // Kanji cards on a computer: Space / Enter flips, → know it, ← don't know
 document.addEventListener('keydown', (e) => {
-  if (!quiz?.mode.flip || quiz.typing || quiz.summary || !$('card') || e.metaKey || e.ctrlKey) return;
+  if (!quiz?.mode.flip || quiz.summary || !$('card') || e.metaKey || e.ctrlKey) return;
   if (e.target.closest?.('input, select')) return;
   if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
@@ -546,9 +506,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Enter → next word while the answer is shown (the input is not focused then)
+// typing modes: Enter → next word while the answer is shown (the input is not focused then)
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || !quiz?.revealed) return;
+  if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || !quiz?.revealed || quiz.mode.flip) return;
   if (e.target.closest?.('button, a, input')) return; // let focused controls handle their own Enter
   e.preventDefault();
   nextWord();
