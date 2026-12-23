@@ -220,8 +220,8 @@ body {
 .flashcard {
   perspective: 1200px;
   /* fixed and moderate, so the input stays above the phone keyboard and Safari doesn't scroll */
-  height: min(18vh, 150px);
-  min-height: 120px;
+  height: min(30vh, 240px);
+  min-height: 170px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -257,7 +257,7 @@ body {
 .fc-wrap.instant .fc-inner { transition: none; }
 .flip-area { display: flex; justify-content: center; min-height: 48px; align-items: center; }
 .flip-area .link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: 15px; }
-.judge { display: flex; justify-content: center; gap: 56px; padding: 2px 0; }
+.judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
 .verdict-icon.judge-btn {
   position: static;
   width: 72px;
