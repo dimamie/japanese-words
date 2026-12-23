@@ -209,6 +209,12 @@ body {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+/* phones: while typing, hide the button (Go on the keyboard checks / moves on) and drop the space
+   reserved for it, so the page is no taller than the screen and Safari has nothing to scroll */
+@media (pointer: coarse) {
+  .stage:has(.answer-row input:focus) .action-bar { display: none; }
+  .stage:has(.answer-row input:focus) { padding-bottom: 12px; }
+}
 .action-bar .btn { display: block; width: 100%; max-width: 536px; margin: 0 auto; font-size: 17px; padding: 13px 16px; }
 
 /* ---------- flashcard ---------- */
