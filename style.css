@@ -276,7 +276,8 @@ body {
 .r-kanji + .r-answer { margin-top: 2px; }
 .r-answer { font-size: clamp(24px, 7vw, 32px); font-weight: 600; line-height: 1.3; }
 .r-romaji { font-family: var(--font); font-weight: 400; color: var(--muted); margin-left: 0.2em; }
-.r-meaning { font-size: 19px; margin-top: 4px; line-height: 1.35; }
+/* meaning sits on the same line, right of the romaji */
+.r-meaning { font-size: 19px; font-weight: 400; margin-left: 0.4em; }
 .r-note { font-size: 14px; margin-top: 4px; }
 
 /* ---------- word lists ---------- */
