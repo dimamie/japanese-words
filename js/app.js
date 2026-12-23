@@ -99,7 +99,8 @@ function renderChips({ smooth = false } = {}) {
   const chip = (active, attrs, content) =>
     `<button class="chip ${active ? 'active' : ''}" role="tab" aria-selected="${active}" ${attrs}>${content}</button>`;
 
-  let html = '';
+  let html = chip(selection.kind === 'random', 'data-action="select-random"', 'Random 50');
+  html += '<span class="chip-divider" aria-hidden="true"></span>';
   GROUPS.forEach((g, gi) => {
     if (gi > 0) html += '<span class="chip-divider" aria-hidden="true"></span>';
     SETS.forEach((s, i) => {
@@ -113,8 +114,6 @@ function renderChips({ smooth = false } = {}) {
       );
     });
   });
-  html += '<span class="chip-divider" aria-hidden="true"></span>';
-  html += chip(selection.kind === 'random', 'data-action="select-random"', 'Random 20');
 
   const box = $('chips');
   box.innerHTML = html;
@@ -155,7 +154,7 @@ function startPractice() {
     const s = SETS[selection.index];
     startQuiz(s.words, s.name, selection.index);
   } else {
-    startQuiz(shuffle(wordsFor(ALL_WORDS, mode)).slice(0, 20), 'Random 20');
+    startQuiz(shuffle(wordsFor(ALL_WORDS, mode)).slice(0, 50), 'Random 50');
   }
 }
 
