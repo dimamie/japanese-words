@@ -156,7 +156,8 @@ body {
 .stage-sticky .stage-head { margin-bottom: 0; }
 .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .stage-title { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tools { display: flex; gap: 2px; }
+.tools { display: flex; align-items: center; gap: 2px; }
+.tool-link { font-size: 15px; margin-right: 8px; }
 .tool {
   display: grid;
   place-items: center;

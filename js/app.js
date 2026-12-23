@@ -238,11 +238,9 @@ function renderQuizShell() {
     <div class="stage-sticky">
       <div class="bar" id="bar"></div>
       <div class="stage-head">
-        <div class="stage-title muted">
-          ${modeSelectHtml()}
-          <span><span id="counter"></span> · <button class="link" data-action="restart">Restart</button></span>
-        </div>
+        <div class="stage-title muted">${modeSelectHtml()}</div>
         <div class="tools">
+          <button class="link tool-link" data-action="restart">Restart</button>
           <button class="tool" data-action="list" aria-label="Word list" title="Word list">${ICONS.list}</button>
         </div>
       </div>
@@ -285,7 +283,6 @@ function updateQuiz() {
   const w = quiz.queue[0];
   const total = quiz.words.length;
 
-  $('counter').textContent = `${quiz.results.size} / ${total}`;
   const fill = $('bar').querySelector('.bar-fill');
   if (fill) fill.style.width = `${(quiz.results.size / total) * 100}%`; // animates
   else $('bar').innerHTML = progressHtml();
