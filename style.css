@@ -295,7 +295,8 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 /* top line: kanji with the romaji on its right */
 .r-top { display: flex; justify-content: center; align-items: center; column-gap: 14px; }
 /* romaji in a small box, vertically centred next to the kanji */
-.r-top .r-romaji {
+/* romaji box: next to the kanji, and on the Kanji cards back */
+.r-top .r-romaji, .flip-mode .r-romaji {
   padding: 3px 10px 4px;
   border: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
   border-radius: 8px;
@@ -320,6 +321,7 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .r-note { font-size: 14px; margin-top: 4px; }
 /* Kanji cards: the kanji is on the front, so the back shows just hiragana, romaji and meaning, larger */
 .flip-mode .r-answer { flex-direction: column; align-items: center; row-gap: 6px; font-size: clamp(30px, 9vw, 44px); }
+.flip-mode .r-romaji { font-size: clamp(22px, 6vw, 28px); }
 
 /* ---------- word lists ---------- */
 .word-list {
