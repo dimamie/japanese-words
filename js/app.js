@@ -13,6 +13,7 @@ const svg = (paths) =>
 const ICONS = {
   list: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  chevron: '<svg class="chip-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
 // some words appear both in a Basics set and in a themed set
@@ -63,24 +64,14 @@ const sessions = new Map(); // "mode:set" -> quiz, so switching chips keeps each
 const sessionKey = () =>
   `${currentMode().id}:${selection.kind === 'set' ? SETS[selection.index].id : selection.kind}`;
 
-// ---------- shell: mode switch + set chips ----------
+// ---------- shell: mode dropdown + set chips ----------
 function renderShell() {
   app.innerHTML = `
     <header class="top-bar">
-      <nav class="modes" id="modes" aria-label="Practice mode"></nav>
       <div class="chips" id="chips" role="tablist" aria-label="Word sets"></div>
     </header>
     <main class="stage" id="stage"></main>`;
   $('chips').addEventListener('scroll', updateChipsFade, { passive: true });
-}
-
-function renderModes() {
-  const mode = currentMode();
-  $('modes').innerHTML = MODES.map((m) => `
-    <button class="mode ${m.id === mode.id ? 'active' : ''}" data-action="mode" data-mode="${m.id}" aria-pressed="${m.id === mode.id}">
-      <span class="mode-short" lang="ja">${m.short}</span>
-      <span class="mode-label">${m.label}</span>
-    </button>`).join('');
 }
 
 function renderChips({ smooth = false } = {}) {
@@ -89,7 +80,15 @@ function renderChips({ smooth = false } = {}) {
   const chip = (active, attrs, content) =>
     `<button class="chip ${active ? 'active' : ''}" role="tab" aria-selected="${active}" ${attrs}>${content}</button>`;
 
-  let html = '';
+  // mode picker: a native dropdown styled as the first chip
+  let html = `
+    <label class="chip chip-select">
+      <select id="modeSelect" aria-label="Practice mode">
+        ${MODES.map((m) => `<option value="${m.id}" ${m.id === mode.id ? 'selected' : ''}>${m.short}  ${m.label}</option>`).join('')}
+      </select>
+      ${ICONS.chevron}
+    </label>
+    <span class="chip-divider" aria-hidden="true"></span>`;
   GROUPS.forEach((g, gi) => {
     if (gi > 0) html += '<span class="chip-divider" aria-hidden="true"></span>';
     SETS.forEach((s, i) => {
@@ -418,18 +417,18 @@ function renderResults({ score, right, total, missed }) {
 }
 
 // ---------- events ----------
+app.addEventListener('change', (e) => {
+  if (e.target.id !== 'modeSelect' || e.target.value === settings.mode) return;
+  settings.mode = e.target.value;
+  store.set('settings', settings);
+  renderChips();
+  openPractice();
+});
+
 app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || el.disabled) return;
   switch (el.dataset.action) {
-    case 'mode':
-      if (el.dataset.mode === settings.mode) break; // already selected
-      settings.mode = el.dataset.mode;
-      store.set('settings', settings);
-      renderModes();
-      renderChips();
-      openPractice();
-      break;
     case 'select-set': select({ kind: 'set', index: Number(el.dataset.set) }); break;
     case 'select-random': select({ kind: 'random' }); break;
     case 'restart': startPractice(); break;
@@ -481,6 +480,5 @@ const topBar = document.querySelector('.top-bar');
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--topbar-h', `${topBar.offsetHeight}px`);
 }).observe(topBar);
-renderModes();
 renderChips();
 startPractice();

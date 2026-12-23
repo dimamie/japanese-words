@@ -75,36 +75,9 @@ body {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  /* padding, not a margin on .modes: a margin would collapse out of the sticky bar */
-  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
 }
 
-.modes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin: 0 12px;
-  padding: 3px;
-  background: var(--line);
-  border-radius: 12px;
-}
-.mode {
-  font: inherit;
-  background: transparent;
-  border: 0;
-  border-radius: 9px;
-  padding: 6px 4px;
-  cursor: pointer;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.2;
-  -webkit-tap-highlight-color: transparent;
-}
-.mode.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1); cursor: default; }
-.mode-short { font-size: 15px; font-weight: 700; }
-.mode-label { font-size: 11px; }
 
 .chips {
   position: relative;
@@ -142,6 +115,22 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+/* mode dropdown chip */
+.chip-select { position: relative; padding: 0; font-weight: 600; }
+.chip-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 99px;
+  padding: 6px 32px 6px 12px;
+  cursor: pointer;
+  outline: none;
+}
+.chip-select select:focus-visible { box-shadow: 0 0 0 2px var(--text); }
+.chip-chevron { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
 .chip-done { font-size: 12px; font-weight: 700; color: var(--ok); }
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 
@@ -317,10 +306,6 @@ body {
 
 /* ---------- larger screens ---------- */
 @media (min-width: 640px) {
-  .top-bar { padding-top: calc(12px + env(safe-area-inset-top)); }
-  .modes { max-width: 560px; margin: 0 auto; }
-  .mode { flex-direction: row; justify-content: center; gap: 8px; padding: 8px; }
-  .mode-label { font-size: 13px; }
   .chips { max-width: 980px; margin: 0 auto; padding: 16px 16px; }
   .stage { padding-top: 24px; }
   .stage-sticky { margin-top: -24px; padding-top: 24px; }
