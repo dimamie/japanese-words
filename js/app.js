@@ -294,11 +294,17 @@ function updateQuiz() {
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
 
-  // typing modes: a new word appears without animating back in (tapping to see the front again does animate)
+  // typing modes, next word: the old answer disappears at once, then the new prompt fades in
   const newWord = !quiz.revealed && !mode.flip;
   if (newWord) $('card').classList.add('instant');
   $('card').classList.toggle('flipped', quiz.revealed && !quiz.showFront);
-  if (newWord) { void $('card').offsetWidth; $('card').classList.remove('instant'); }
+  if (newWord) {
+    void $('card').offsetWidth;
+    $('card').classList.remove('instant');
+    prompt.classList.remove('fade-in');
+    void prompt.offsetWidth; // restart the animation
+    prompt.classList.add('fade-in');
+  }
   $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
   if (mode.flip) return;
 
