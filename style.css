@@ -195,9 +195,6 @@ body {
   text-align: center;
   outline: none;
 }
-/* disabled while the answer is shown: keep the typed answer readable */
-.answer-row input:disabled { opacity: 1; color: var(--text); -webkit-text-fill-color: var(--text); }
-/* placeholder looks the same whether the input is enabled or disabled */
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
 /* Check / Next: pinned to the bottom of the screen (the phone keyboard covers it while typing) */
@@ -220,7 +217,8 @@ body {
 .quiz-view, .quiz-view body { height: 100%; overflow: hidden; }
 .quiz-view #app { display: flex; flex-direction: column; height: var(--app-h, 100dvh); }
 .quiz-view .stage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
-.kb-open .stage { padding-bottom: 12px; } /* Check button is under the keyboard */
+.kb-open .stage { padding-bottom: 12px; }
+.kb-open .action-bar { visibility: hidden; } /* Check stays hidden while the keyboard is up; use Go on the keyboard */
 .fc-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; text-align: center; }
 .flashcard {
   perspective: 1200px;
