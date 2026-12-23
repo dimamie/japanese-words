@@ -315,7 +315,9 @@ function fitPrompt(prompt) {
   const text = prompt.textContent;
   const em = prompt.classList.contains('latin') ? text.length * 0.6 : [...text].length;
   const cardHeight = document.querySelector('.flashcard').clientHeight;
-  const max = Math.min(120, window.innerWidth * 0.2, cardHeight * 0.6);
+  // hiragana prompts are kept smaller than kanji / romaji ones
+  const cap = quiz.mode.id === 'kana' ? 60 : 120;
+  const max = Math.min(cap, window.innerWidth * 0.2, cardHeight * 0.6);
   prompt.style.fontSize = `${Math.max(24, Math.floor(Math.min(max, avail / em)))}px`;
 }
 
