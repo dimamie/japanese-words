@@ -318,7 +318,7 @@ function updateQuiz() {
   if (mode.flip) {
     $('flipArea').hidden = !flipping;
     $('typeIt').hidden = quiz.revealed;
-    $('judge').hidden = !(flipping && quiz.revealed);
+    $('judge').hidden = !flipping;
     $('go').hidden = flipping;
   }
   if (flipping) { input.blur(); return; }
@@ -418,7 +418,7 @@ function revealCard() {
 }
 
 function judgeCard(known) {
-  if (!quiz || !quiz.revealed || quiz.typing) return;
+  if (!quiz || quiz.typing) return; // works on either side of the card
   quiz.results.set(quiz.queue[0].id, known);
   // the next card appears front side up without flipping back
   $('card').classList.add('instant');
@@ -529,7 +529,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
     if (!quiz.revealed) revealCard();
-  } else if (quiz.revealed && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+  } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
     judgeCard(e.key === 'ArrowRight');
   }
