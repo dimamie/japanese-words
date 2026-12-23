@@ -284,7 +284,7 @@ body {
   justify-content: center;
   align-items: baseline;
   column-gap: 0.4em;
-  font-size: clamp(24px, 7vw, 32px);
+  font-size: clamp(18px, 5vw, 22px);
   font-weight: 600;
   line-height: 1.3;
 }
