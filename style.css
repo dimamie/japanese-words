@@ -220,8 +220,8 @@ body {
 .flashcard {
   perspective: 1200px;
   /* fixed and moderate, so the input stays above the phone keyboard and Safari doesn't scroll */
-  height: min(30vh, 240px);
-  min-height: 170px;
+  height: min(18vh, 150px);
+  min-height: 120px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -255,6 +255,8 @@ body {
 
 /* Kanji cards: ✗ / ✓ buttons at the bottom (same look as the icons inside the card, larger) */
 .fc-wrap.instant .fc-inner { transition: none; }
+/* no keyboard in this mode, so the card can be taller */
+.fc-wrap.flip-mode .flashcard { height: min(30vh, 240px); min-height: 170px; }
 .flip-area { display: flex; justify-content: center; min-height: 48px; align-items: center; }
 .flip-area .link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; font-size: 15px; }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }

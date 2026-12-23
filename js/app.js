@@ -224,7 +224,7 @@ function renderQuizShell() {
 
   // every mode is a flashcard: the prompt on the front, the answer on the back
   const body = `
-      <div class="fc-wrap" id="card">
+      <div class="fc-wrap ${mode.flip ? 'flip-mode' : ''}" id="card">
         <div class="flashcard" data-action="flip" role="button" aria-label="Flip card">
           <div class="fc-inner">
             <div class="fc-face fc-front">
