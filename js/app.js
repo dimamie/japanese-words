@@ -325,12 +325,11 @@ function updateQuiz() {
   // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
   // visible; Next focuses it again
   const input = $('answer');
-  // typing modes: the ✓ / ✗ sits right after the typed answer (or alone, when nothing was typed)
-  const mark = quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
-  // after Check with nothing typed, the grey ? follows the placeholder
+  // typing modes: the ✓ / ✗ sits right after the typed answer (after the placeholder when nothing
+  // was typed — an empty answer counts as wrong)
   const shown = quiz.typed || input.placeholder;
   $('typedMark').innerHTML = quiz.revealed
-    ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}<span class="verdict-icon ${mark}" role="img" aria-label="${{ ok: 'Correct', bad: 'Wrong', skip: 'Skipped' }[mark]}">${{ ok: ICONS.check, bad: ICONS.cross, skip: '?' }[mark]}</span></span>`
+    ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}${verdictIconHtml(quiz.correct)}</span>`
     : '';
   if (quiz.revealed) {
     input.value = quiz.typed;
@@ -353,15 +352,16 @@ function fitPrompt(prompt) {
   prompt.style.fontSize = `${Math.max(24, Math.floor(Math.min(max, avail / em)))}px`;
 }
 
+// ✓ for a correct answer, ✗ for a wrong or empty one
+function verdictIconHtml(correct) {
+  const label = correct ? 'Correct' : 'Wrong';
+  return `<span class="verdict-icon ${correct ? 'ok' : 'bad'}" role="img" aria-label="${label}" title="${label}">${correct ? ICONS.check : ICONS.cross}</span>`;
+}
+
 function feedbackHtml(w) {
-  const state = quiz.correct === null ? null : quiz.correct ? 'ok' : quiz.typed ? 'bad' : 'skip';
-  const icon = { ok: ICONS.check, bad: ICONS.cross, skip: '?' }[state];
-  const label = { ok: 'Known', bad: 'Not known', skip: 'Skipped' }[state];
   const kana = w.readings.map(esc).join(' / ');
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
-  // the icon stays outside .feedback, so only the text slides in
   return `
-    ${state && quiz.mode.flip ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
     <div class="feedback">
       ${quiz.mode.flip ? `
         <div class="r-small" lang="ja">${kana}</div>
