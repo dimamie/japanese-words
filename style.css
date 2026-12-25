@@ -256,7 +256,9 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap.instant .fc-inner { transition: none; }
 /* typing modes: no flip — the two faces are side by side like a carousel: on Check the front card
    slides out to the left fading out, and the answer card slides in from the right fading in */
-.fc-wrap:not(.flip-mode) .flashcard { cursor: default; overflow: hidden; border-radius: 20px; }
+/* overflow: clip (not hidden): the sliding faces are cut off without making the card a scroll
+   container, so the browser never scrolls anything to keep them in view */
+.fc-wrap:not(.flip-mode) .flashcard { cursor: default; overflow: hidden; overflow: clip; border-radius: 20px; }
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
 .fc-wrap:not(.flip-mode) .fc-face { transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.35s ease; }
 .fc-wrap:not(.flip-mode) .fc-front { transform: translateX(0); }

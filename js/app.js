@@ -337,8 +337,13 @@ function updateQuiz() {
   input.value = quiz.revealed ? quiz.typed : '';
   input.readOnly = quiz.revealed;
   if (quiz.revealed) {
+    // closing the keyboard must not move the page: keep the scroll position where it was
+    const y = window.scrollY;
     input.blur();
-    requestAnimationFrame(() => input.blur()); // in case the key / tap that triggered Check refocuses it
+    requestAnimationFrame(() => {
+      input.blur(); // in case the key / tap that triggered Check refocuses it
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    });
   } else if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
