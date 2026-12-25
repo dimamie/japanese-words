@@ -228,7 +228,7 @@ body {
   gap: 6px;
   margin-top: 12px;
   padding: 5px;
-  background: var(--surface); /* filled field; the card above is outlined instead */
+  border: 1px solid color-mix(in srgb, var(--muted) 40%, var(--bg));
   border-radius: 14px;
 }
 .answer-box .answer-row { flex: 1; min-width: 0; }
@@ -286,8 +286,6 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
 /* the fade is on .fc-back itself (it always exists; its content is re-created on each answer, and
    freshly created elements wouldn't animate) */
-/* typing modes: the card is an outline on the black background (the answer field below is filled) */
-.fc-wrap:not(.flip-mode) .fc-front { background: none; border: 1px solid color-mix(in srgb, var(--muted) 40%, var(--bg)); }
 .fc-wrap:not(.flip-mode) .fc-back { transform: none; background: none; pointer-events: none; opacity: 0; transition: opacity 0.3s ease 0.12s; }
 .fc-wrap:not(.flip-mode) .fc-prompt { transition: opacity 0.25s ease; }
 .fc-wrap:not(.flip-mode).flipped .fc-prompt { opacity: 0; }
