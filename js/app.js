@@ -367,14 +367,14 @@ function feedbackHtml(w) {
         <div class="r-small r-meaning-serif">${esc(w.meaning)}</div>` : w.hasKanji ? `
         <div class="r-top">
           <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
-          <span class="r-romaji">${romaji}</span>
+          <span class="r-romaji-plain">${romaji}</span>
         </div>
-        <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : `
+        <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning-serif">${esc(w.meaning)}</span></div>` : `
         <div class="r-top kana-only">
           <span class="r-kana-big" lang="ja">${kana}</span>
           <span class="r-tag">Kana only</span>
         </div>
-        <div class="r-answer kana-only"><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span></div>`}
+        <div class="r-answer kana-only"><span class="r-romaji-plain">${romaji}</span><span class="r-meaning-serif">${esc(w.meaning)}</span></div>`}
     </div>`;
 }
 
