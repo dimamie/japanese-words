@@ -322,8 +322,6 @@ function updateQuiz() {
 
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
-  // after Check the input loses focus, so the phone keyboard closes and the answer side is fully
-  // visible; Next focuses it again
   const input = $('answer');
   // typing modes: the ✓ / ✗ sits right after the typed answer (after the placeholder when nothing
   // was typed — an empty answer counts as wrong)
@@ -331,14 +329,10 @@ function updateQuiz() {
   $('typedMark').innerHTML = quiz.revealed
     ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}${verdictIconHtml(quiz.correct)}</span>`
     : '';
-  if (quiz.revealed) {
-    input.value = quiz.typed;
-    input.blur();
-  } else {
-    input.value = '';
-    // no preventScroll: if Safari's keyboard / address bar would cover the input, let it nudge the page
-    if (document.activeElement !== input) input.focus();
-  }
+  // the input keeps focus from word to word, so the phone keyboard stays open
+  // (after Check the typed answer just can't be edited — see the beforeinput handler)
+  input.value = quiz.revealed ? quiz.typed : '';
+  if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
 // Shrink long prompts so they stay on one line inside the card.
@@ -409,6 +403,8 @@ function submitAnswer() {
 
 function nextWord() {
   if (!quiz || !quiz.revealed || quiz.leaving) return;
+  // focus right away, inside the tap — iOS only keeps / opens the keyboard for a focus during a user gesture
+  if (!quiz.mode.flip) $('answer').focus({ preventScroll: true });
   // typing modes: fade the answer out first, then show the next word (which fades in)
   if (!quiz.mode.flip && quiz.queue.length > 1) {
     quiz.leaving = true;

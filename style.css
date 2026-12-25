@@ -220,7 +220,7 @@ body {
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
 /* typing modes: the input and Check / Next together in a rounded, bordered box */
-.answer-box { padding: 4px 8px 8px; border: 1px solid var(--line); border-radius: 18px; }
+.answer-box { margin-top: 12px; padding: 4px 8px 8px; border: 1px solid var(--line); border-radius: 18px; }
 /* typing modes: Check / Next sits right under the input (in the page, so it's always visible) */
 .check-btn { display: block; width: 100%; margin-top: 8px; font-size: 17px; padding: 13px 16px; }
 
