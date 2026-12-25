@@ -309,10 +309,11 @@ function updateQuiz() {
   // from the right (keyframes, so they run together; the faces then sit in their resting positions)
   const card = $('card');
   const nextCard = !quiz.revealed && !mode.flip && card.classList.contains('flipped');
-  card.classList.add('instant');
+  // Check (or tapping back and forth) animates with the transitions; a new word must not, since the
+  // keyframes below do that, so transitions are switched off just for that switch
+  if (nextCard) card.classList.add('instant');
   card.classList.toggle('flipped', quiz.revealed && !quiz.showFront);
-  void card.offsetWidth;
-  card.classList.remove('instant');
+  if (nextCard) { void card.offsetWidth; card.classList.remove('instant'); }
   if (nextCard) {
     card.classList.remove('next-card');
     void card.offsetWidth; // restart the animations
