@@ -315,11 +315,8 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .verdict-icon .mark, .chip-done .mark { width: 1em; height: 1em; display: block; }
 .verdict-icon.ok { background: var(--ok-bg); color: var(--ok); }
 .verdict-icon.bad { background: var(--bad-bg); color: var(--bad); }
-.r-kanji { font-family: var(--font-jp); font-size: clamp(36px, 10vw, 52px); font-weight: 600; line-height: 1.2; }
 /* top line: kanji with the romaji on its right */
-.r-top { display: flex; justify-content: center; align-items: center; column-gap: 14px; }
 /* romaji in a small box, vertically centred next to the kanji */
-.r-top + .r-answer { margin-top: 8px; }
 /* hiragana, romaji and meaning on one line with even gaps (wraps on narrow cards) */
 .r-answer {
   display: flex;
@@ -331,23 +328,19 @@ body:has(.flip-mode) .action-bar { padding: 0; }
   font-weight: 600;
   line-height: 1.3;
 }
+/* typing modes back: small kanji, the typed answer big, the other reading + meaning below */
+.r-kanji-small { font-family: var(--font-jp); font-size: clamp(20px, 5.6vw, 26px); font-weight: 600; color: var(--muted); line-height: 1.2; }
+.r-big { font-size: clamp(36px, 10vw, 52px); font-weight: 600; line-height: 1.15; }
+.r-big + .r-answer { margin-top: 4px; font-size: clamp(18px, 5vw, 22px); }
 /* typing modes back: romaji bold sans (no box), meaning grey serif italic — same styling as Kanji cards */
-.r-top .r-romaji-plain { font-size: clamp(28px, 8vw, 40px); font-weight: 600; color: var(--text); }
 .r-answer .r-romaji-plain { font-weight: 600; color: var(--text); }
 .r-answer .r-meaning-serif { margin-top: 0; }
-/* kana-only words (typing modes): big hiragana with a small tag, romaji + meaning smaller below */
-.r-top.kana-only { align-items: center; column-gap: 12px; }
-.r-top.kana-only .r-kana-big { font-size: clamp(40px, 11vw, 56px); }
-.r-tag { font-size: 13px; font-weight: 500; color: var(--muted); padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }
-.r-answer.kana-only { margin-top: 8px; font-size: clamp(18px, 5vw, 22px); }
 /* Kanji cards back: hiragana, big romaji, meaning in grey serif italic */
 .r-romaji-big { color: var(--text); font-size: clamp(48px, 14vw, 72px); font-weight: 600; line-height: 1.15; }
 /* hiragana above and meaning below the romaji, both at the smaller size */
 .r-small { font-size: clamp(22px, 6.4vw, 28px); line-height: 1.3; }
 .r-small[lang="ja"] { font-weight: 600; margin-bottom: -6px; } /* a bit closer to the romaji below */
 .r-meaning-serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--muted); margin-top: 6px; }
-/* used by kana-only words in the typing modes */
-.r-kana-big { font-size: clamp(48px, 14vw, 72px); font-weight: 600; line-height: 1.15; }
 
 /* ---------- word lists ---------- */
 .word-list {

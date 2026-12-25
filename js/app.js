@@ -354,24 +354,23 @@ function verdictIconHtml(correct) {
 }
 
 function feedbackHtml(w) {
-  const kana = w.readings.map(esc).join(' / ');
+  const kana = `<span lang="ja">${w.readings.map(esc).join(' / ')}</span>`;
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
+  const meaning = `<span class="r-meaning-serif">${esc(w.meaning)}</span>`;
+  // Kanji cards: hiragana / big romaji / meaning.
+  // Typing modes: small kanji on top, what you typed big in the middle, the other reading + meaning below.
+  if (quiz.mode.flip) return `
+    <div class="feedback">
+      <div class="r-small" lang="ja">${kana}</div>
+      <div class="r-romaji-big">${romaji}</div>
+      <div class="r-small r-meaning-serif">${esc(w.meaning)}</div>
+    </div>`;
+  const typedKana = quiz.mode.input === 'kana';
   return `
     <div class="feedback">
-      ${quiz.mode.flip ? `
-        <div class="r-small" lang="ja">${kana}</div>
-        <div class="r-romaji-big">${romaji}</div>
-        <div class="r-small r-meaning-serif">${esc(w.meaning)}</div>` : w.hasKanji ? `
-        <div class="r-top">
-          <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
-          <span class="r-romaji-plain">${romaji}</span>
-        </div>
-        <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning-serif">${esc(w.meaning)}</span></div>` : `
-        <div class="r-top kana-only">
-          <span class="r-kana-big" lang="ja">${kana}</span>
-          <span class="r-tag">Kana only</span>
-        </div>
-        <div class="r-answer kana-only"><span class="r-romaji-plain">${romaji}</span><span class="r-meaning-serif">${esc(w.meaning)}</span></div>`}
+      ${w.hasKanji ? `<div class="r-kanji-small" lang="ja">${esc(w.kanji)}</div>` : ''}
+      <div class="r-big" ${typedKana ? 'lang="ja"' : ''}>${typedKana ? kana : romaji}</div>
+      <div class="r-answer">${typedKana ? `<span class="r-romaji-plain">${romaji}</span>` : kana}${meaning}</div>
     </div>`;
 }
 
