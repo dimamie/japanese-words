@@ -165,6 +165,15 @@ function progressHtml() {
   return `<div class="bar-fill" style="width: ${(quiz.results.size / quiz.words.length) * 100}%"></div>`;
 }
 
+// One word-list row, styled like the Kanji cards back: kanji | romaji | hiragana | meaning
+function wordRowHtml(w) {
+  return `
+    <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
+    <span class="wl-romaji">${w.readings.map((r) => esc(toRomaji(r))).join(' / ')}</span>
+    <span class="wl-kana" lang="ja">${w.readings.map(esc).join(' / ')}</span>
+    <span class="wl-meaning">${esc(w.meaning)}</span>`;
+}
+
 // ---------- word list ----------
 function renderList() {
   const words = selection.kind === 'set' ? SETS[selection.index].words : quiz.words;
@@ -181,12 +190,7 @@ function renderList() {
     <ul class="word-list">
       ${words.map((w) => `
         <li>
-          <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
-          <span class="wl-text">
-            <span class="wl-read"><span lang="ja">${w.readings.map(esc).join(' / ')}</span>
-              <span class="r-romaji wl-romaji">${w.readings.map((r) => esc(toRomaji(r))).join(' / ')}</span></span>
-            <span class="wl-meaning">${esc(w.meaning)}</span>
-          </span>
+          ${wordRowHtml(w)}
         </li>`).join('')}
     </ul>`;
 }
@@ -494,11 +498,7 @@ function renderResults({ missed }) {
           const known = quiz.results.get(w.id);
           return `
           <li>
-            <span class="wl-kanji" lang="ja">${esc(w.kanji)}</span>
-            <span class="wl-text">
-              <span class="wl-read"><span lang="ja">${esc(w.kana)}</span> <span class="r-romaji wl-romaji">${esc(romajiOf(w))}</span></span>
-              <span class="wl-meaning">${esc(w.meaning)}</span>
-            </span>
+            ${wordRowHtml(w)}
             <span class="verdict-icon wl-mark ${known ? 'ok' : 'bad'}" role="img" aria-label="${known ? 'Known' : 'Not known'}">${known ? ICONS.check : ICONS.cross}</span>
           </li>`;
         }).join('')}
