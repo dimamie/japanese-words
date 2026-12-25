@@ -367,7 +367,7 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
 .r-answer.kana-only { margin-top: 8px; font-size: clamp(18px, 5vw, 22px); }
 .r-answer.kana-only .r-romaji { font-size: 0.95em; padding: 2px 8px 3px; }
 /* Kanji cards back: big romaji on top (romaji style, no box); hiragana + meaning below, on one baseline */
-.r-romaji-big { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--muted); font-size: clamp(48px, 14vw, 72px); line-height: 1.15; }
+.r-romaji-big { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--text); font-size: clamp(48px, 14vw, 72px); line-height: 1.15; }
 .flip-mode .r-answer { margin-top: 12px; font-size: clamp(22px, 6.4vw, 28px); align-items: baseline; }
 /* used by kana-only words in the typing modes */
 .r-kana-big { font-size: clamp(48px, 14vw, 72px); font-weight: 600; line-height: 1.15; }
