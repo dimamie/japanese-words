@@ -359,7 +359,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 /* ---------- results ---------- */
 .results .result-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .results .btn.ghost { border-color: transparent; } /* no border on the summary buttons */
-.wl-mark { position: static; flex: none; margin-left: auto; width: 26px; height: 26px; font-size: 14px; }
+.wl-mark { position: static; flex: none; margin-left: auto; width: 20px; height: 20px; font-size: 11px; }
 
 /* ---------- larger screens ---------- */
 @media (min-width: 640px) {
