@@ -280,18 +280,17 @@ body:has(.flip-mode) .stage { flex: 1; min-height: 0; width: 100%; display: flex
 /* the buttons sit in the column (not fixed), exactly 32px under the card */
 body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap.instant .fc-inner { transition: none; }
-/* typing modes: no flip — the card itself stays put (its background never fades, so its colour
-   doesn't change); only the text cross-fades: the prompt out, the answer in */
-.fc-wrap:not(.flip-mode) .flashcard { cursor: default; }
+/* typing modes: no flip — the two faces are side by side like a carousel: on Check the front card
+   slides out to the left and the answer card slides in from the right (clipped to the card area) */
+.fc-wrap:not(.flip-mode) .flashcard { cursor: default; overflow: hidden; border-radius: 20px; }
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
-/* the fade is on .fc-back itself (it always exists; its content is re-created on each answer, and
-   freshly created elements wouldn't animate) */
-.fc-wrap:not(.flip-mode) .fc-back { transform: none; background: none; pointer-events: none; opacity: 0; transition: opacity 0.3s ease 0.12s; }
-.fc-wrap:not(.flip-mode) .fc-prompt { transition: opacity 0.25s ease; }
-.fc-wrap:not(.flip-mode).flipped .fc-prompt { opacity: 0; }
-.fc-wrap:not(.flip-mode).flipped .fc-back { pointer-events: auto; opacity: 1; }
-.fc-wrap.instant .fc-prompt, .fc-wrap.instant .fc-back { transition: none; }
-.fc-wrap.leaving .fc-back { opacity: 0; transition: opacity 0.2s ease; }
+.fc-wrap:not(.flip-mode) .fc-face { transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+.fc-wrap:not(.flip-mode) .fc-front { transform: translateX(0); }
+.fc-wrap:not(.flip-mode) .fc-back { transform: translateX(100%); pointer-events: none; }
+.fc-wrap:not(.flip-mode).flipped .fc-front { transform: translateX(-100%); }
+.fc-wrap:not(.flip-mode).flipped .fc-back { transform: translateX(0); pointer-events: auto; }
+.fc-wrap.instant .fc-face { transition: none; }
+.fc-wrap.leaving .fc-back { opacity: 0; transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease; }
 .fc-prompt.fade-in { animation: prompt-in 0.4s ease; }
 @keyframes prompt-in { from { opacity: 0; } }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
