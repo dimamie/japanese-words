@@ -290,9 +290,11 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-front { transform: translateX(-100%); opacity: 0; }
 .fc-wrap:not(.flip-mode).flipped .fc-back { transform: translateX(0); opacity: 1; pointer-events: auto; }
 .fc-wrap.instant .fc-face { transition: none; }
-.fc-wrap.leaving .fc-back { opacity: 0; transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease; }
-.fc-prompt.fade-in { animation: prompt-in 0.4s ease; }
-@keyframes prompt-in { from { opacity: 0; } }
+/* Next: the answer card slides out to the left and the new front card slides in from the right */
+.fc-wrap.next-card .fc-back { animation: card-out-left 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.fc-wrap.next-card .fc-front { animation: card-in-right 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes card-out-left { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0; } }
+@keyframes card-in-right { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 .judge { display: flex; justify-content: center; gap: 20px; padding: 2px 0; }
 .verdict-icon.judge-btn {
   position: static;

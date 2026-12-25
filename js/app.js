@@ -307,18 +307,27 @@ function updateQuiz() {
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
 
-  // typing modes, next word: the old answer disappears at once, then the new prompt fades in
-  const newWord = !quiz.revealed && !mode.flip;
-  if (newWord) $('card').classList.add('instant');
-  $('card').classList.toggle('flipped', quiz.revealed && !quiz.showFront);
-  if (newWord) {
-    void $('card').offsetWidth;
-    $('card').classList.remove('instant');
-    prompt.classList.remove('fade-in');
-    void prompt.offsetWidth; // restart the animation
-    prompt.classList.add('fade-in');
+  // typing modes, next word: the answer card slides out to the left and the new front card slides in
+  // from the right (keyframes, so they run together; the faces then sit in their resting positions)
+  const card = $('card');
+  const nextCard = !quiz.revealed && !mode.flip && card.classList.contains('flipped');
+  card.classList.add('instant');
+  card.classList.toggle('flipped', quiz.revealed && !quiz.showFront);
+  void card.offsetWidth;
+  card.classList.remove('instant');
+  if (nextCard) {
+    card.classList.remove('next-card');
+    void card.offsetWidth; // restart the animations
+    card.classList.add('next-card');
+    clearTimeout(quiz.slideTimer);
+    quiz.slideTimer = setTimeout(() => {
+      card.classList.remove('next-card');
+      if (!quiz.revealed) $('feedback').innerHTML = '';
+    }, 400);
   }
-  $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
+  // the answer content stays on the outgoing face until its slide-out is over
+  if (quiz.revealed) $('feedback').innerHTML = feedbackHtml(w);
+  else if (!nextCard) $('feedback').innerHTML = '';
   if (mode.flip) { $('prevCard').disabled = !quiz.done.length; return; }
 
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
@@ -406,21 +415,14 @@ function submitAnswer() {
 }
 
 function nextWord() {
-  if (!quiz || !quiz.revealed || quiz.leaving) return;
-  // typing modes: fade the answer out first, then show the next word (which fades in)
+  if (!quiz || !quiz.revealed) return;
   if (!quiz.mode.flip && quiz.queue.length > 1) {
-    quiz.leaving = true;
     // focus right away, inside the tap — iOS only opens the keyboard for a focus during a user gesture
+    quiz.leaving = true; // lets the focus through while the answer is still on screen
     const input = $('answer');
     input.readOnly = false;
     input.focus({ preventScroll: true });
-    $('card').classList.add('leaving');
-    setTimeout(() => {
-      quiz.leaving = false;
-      $('card')?.classList.remove('leaving');
-      advance();
-    }, 220);
-    return;
+    quiz.leaving = false;
   }
   advance();
 }
