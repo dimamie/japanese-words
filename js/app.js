@@ -337,13 +337,16 @@ function updateQuiz() {
   input.value = quiz.revealed ? quiz.typed : '';
   input.readOnly = quiz.revealed;
   if (quiz.revealed) {
-    // closing the keyboard must not move the page: keep the scroll position where it was
-    const y = window.scrollY;
     input.blur();
+    // while typing, the phone keyboard makes Safari scroll the page up to keep the input visible, which
+    // pushes the card under the sticky header; the practice screen fits on one screen, so go back to the
+    // top once the keyboard is closing, and again after its closing animation
+    const toTop = () => window.scrollTo(0, 0);
     requestAnimationFrame(() => {
       input.blur(); // in case the key / tap that triggered Check refocuses it
-      if (window.scrollY !== y) window.scrollTo(0, y);
+      toTop();
     });
+    setTimeout(toTop, 350);
   } else if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
