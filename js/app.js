@@ -233,8 +233,6 @@ function renderQuizShell() {
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
             placeholder="${mode.input === 'kana' ? 'ひらがな' : 'Type romaji'}"
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-          <!-- after Check: an invisible copy of the typed text, so the ✓ / ✗ can sit right after it -->
-          <div class="typed-mark" id="typedMark" aria-hidden="true"></div>
         </div>
         <button class="btn primary check-btn" id="go" data-action="submit">Check</button>
       </div>`;
@@ -333,12 +331,6 @@ function updateQuiz() {
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
   const input = $('answer');
-  // typing modes: the ✓ / ✗ sits right after the typed answer (after the placeholder when nothing
-  // was typed — an empty answer counts as wrong)
-  const shown = quiz.typed || input.placeholder;
-  $('typedMark').innerHTML = quiz.revealed
-    ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}${verdictIconHtml(quiz.correct)}</span>`
-    : '';
   // Check closes the phone keyboard (the answer is fully visible); Next opens it again
   // (nextWord() focuses the input during the tap, which iOS requires to open the keyboard)
   input.value = quiz.revealed ? quiz.typed : '';
@@ -382,7 +374,7 @@ function feedbackHtml(w) {
   return `
     <div class="feedback">
       ${w.hasKanji ? `<div class="r-kanji-small" lang="ja">${esc(w.kanji)}</div>` : ''}
-      <div class="r-big" ${typedKana ? 'lang="ja"' : ''}>${typedKana ? kana : romaji}</div>
+      <div class="r-big"><span ${typedKana ? 'lang="ja"' : ''}>${typedKana ? kana : romaji}</span>${verdictIconHtml(quiz.correct)}</div>
       <div class="r-answer">${typedKana ? `<span class="r-romaji-plain">${romaji}</span>` : kana}${meaning}</div>
     </div>`;
 }

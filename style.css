@@ -179,32 +179,6 @@ body {
 
 /* ---------- answer input ---------- */
 .answer-row { position: relative; display: flex; gap: 8px; }
-/* overlay with the same text metrics as the input: an invisible copy of the typed text is centred
-   exactly like the input's text, and the icon is pinned just past its right edge */
-.typed-mark {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 12px;
-  border: 1px solid transparent; /* same box as the input, so the copied text lines up */
-  font: inherit;
-  font-size: 24px;
-  pointer-events: none;
-  white-space: pre;
-}
-.typed-mark:empty { display: none; }
-.typed-copy { position: relative; color: transparent; }
-.typed-mark .verdict-icon {
-  position: absolute;
-  left: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%) translateY(2px); /* optical: line up with the middle of the letters */
-  width: 24px;
-  height: 24px;
-  font-size: 13px;
-}
 .answer-row input {
   flex: 1;
   min-width: 0;
@@ -341,7 +315,9 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 }
 /* typing modes back: small kanji, the typed answer big, the other reading + meaning below */
 .r-kanji-small { font-family: var(--font-jp); font-size: clamp(20px, 5.6vw, 26px); font-weight: 600; color: var(--text); line-height: 1.2; }
-.r-big { font-size: clamp(30px, 8.4vw, 44px); font-weight: 600; line-height: 1.15; }
+.r-big { position: relative; display: inline-block; font-size: clamp(30px, 8.4vw, 44px); font-weight: 600; line-height: 1.15; }
+/* ✓ / ✗ right after the reading you typed; positioned outside the text so the reading stays centred */
+.r-big .verdict-icon { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); width: 28px; height: 28px; font-size: 15px; }
 .r-big + .r-answer { margin-top: 4px; font-size: clamp(18px, 5vw, 22px); }
 /* typing modes back: romaji bold sans (no box), meaning grey serif italic — same styling as Kanji cards */
 .r-answer .r-romaji-plain { font-weight: 600; color: var(--text); }
