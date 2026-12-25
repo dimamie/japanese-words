@@ -211,20 +211,29 @@ body {
   font: inherit;
   font-size: 24px;
   padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--bg));
+  border-radius: 10px;
+  border: 1px solid transparent; /* the border is on .answer-box */
   background: transparent;
   color: var(--text);
   text-align: center;
   outline: none;
 }
-.answer-row input:focus:not([readonly]) { border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
-/* typing modes: bordered input with Check / Next on its right (in the page, so it's always visible) */
-.answer-box { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
+/* typing modes: one bordered field with Check / Next inside it on the right
+   (in the page, so it's always visible) */
+.answer-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--bg));
+  border-radius: 14px;
+}
+.answer-box:has(input:focus:not([readonly])) { border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
 .answer-box .answer-row { flex: 1; min-width: 0; }
-.check-btn { flex: none; font-size: 17px; padding: 0 22px; border-radius: 12px; }
+.check-btn { flex: none; align-self: stretch; font-size: 16px; padding: 0 18px; border-radius: 10px; }
 
 /* ---------- flashcard ---------- */
 .fc-wrap { text-align: center; }
