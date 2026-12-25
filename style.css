@@ -8,7 +8,7 @@
   --accent: #0071e3;
   --accent-text: #ffffff;
   /* green and red tuned to sit with the blue: teal-leaning green, rose-leaning red */
-  --ok: #34c38f;
+  --ok: #12c47a;
   --ok-bg: color-mix(in srgb, var(--ok) 18%, transparent);
   --bad: #f2546b;
   --bad-bg: color-mix(in srgb, var(--bad) 18%, transparent);
@@ -276,7 +276,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
   position: static;
   width: 72px;
   height: 72px;
-  font-size: 26px;
+  font-size: 32px;
   border: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -320,7 +320,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .r-kanji-small { font-family: var(--font-jp); font-size: clamp(20px, 5.6vw, 26px); font-weight: 600; color: var(--text); line-height: 1.2; }
 .r-big { position: relative; display: inline-block; font-size: clamp(30px, 8.4vw, 44px); font-weight: 600; line-height: 1.15; }
 /* ✓ / ✗ right after the reading you typed; positioned outside the text so the reading stays centred */
-.r-big .verdict-icon { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); width: 28px; height: 28px; font-size: 12px; }
+.r-big .verdict-icon { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); width: 28px; height: 28px; font-size: 15px; }
 .r-big + .r-answer { margin-top: 4px; font-size: clamp(18px, 5vw, 22px); }
 /* typing modes back: romaji bold sans (no box), meaning grey serif italic — same styling as Kanji cards */
 .r-answer .r-romaji-plain { font-weight: 600; color: var(--text); }
@@ -359,7 +359,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 /* ---------- results ---------- */
 .results .result-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .results .btn.ghost { border-color: transparent; } /* no border on the summary buttons */
-.wl-mark { position: static; flex: none; margin-left: auto; width: 26px; height: 26px; font-size: 11px; }
+.wl-mark { position: static; flex: none; margin-left: auto; width: 26px; height: 26px; font-size: 14px; }
 
 /* ---------- larger screens ---------- */
 @media (min-width: 640px) {
