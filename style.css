@@ -7,10 +7,10 @@
   --line: #2f2d2a;
   --accent: #0071e3;
   --accent-text: #ffffff;
-  /* green and red tuned to sit with the blue: teal-leaning green, rose-leaning red */
+  /* green and red with matching saturation, so they read as a pair */
   --ok: #28a824;
   --ok-bg: color-mix(in srgb, var(--ok) 18%, transparent);
-  --bad: #f2546b;
+  --bad: #d2322d;
   --bad-bg: color-mix(in srgb, var(--bad) 18%, transparent);
   --radius: 14px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
