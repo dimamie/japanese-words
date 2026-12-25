@@ -310,6 +310,8 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) { .verdict-icon.judge-btn:hover { filter: brightness(1.25); } }
+.verdict-icon.back { background: var(--surface); color: var(--muted); }
+.verdict-icon.judge-btn:disabled { opacity: 0.35; cursor: default; filter: none; }
 
 /* back of the card */
 .verdict-icon {

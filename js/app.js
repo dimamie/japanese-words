@@ -18,6 +18,7 @@ const ICONS = {
   // verdict marks: drawn, so they look the same in every browser (text ✓ ✗ vary by font); sized by font-size
   check: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   cross: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+  back: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>',
   chevron: '<svg class="mode-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 };
 
@@ -144,6 +145,7 @@ function openPractice() {
   const saved = sessions.get(sessionKey());
   if (!saved) { startPractice(); return; }
   quiz = saved;
+  quiz.done ??= []; // sessions started before the back button existed
   if (quiz.summary) renderResults(quiz.summary);
   else { renderQuizShell(); updateQuiz(); }
 }
@@ -205,6 +207,7 @@ function startQuiz(words, title, setIndex = null) {
     words: pool,
     queue: settings.shuffle ? shuffle(pool) : [...pool],
     results: new Map(),   // word id -> known (true) / not known (false); each word is asked once
+    done: [],             // words already answered, most recent last (Kanji cards: back button)
     revealed: false,
     correct: false,
     typed: '',
@@ -230,6 +233,7 @@ function renderQuizShell() {
         </div>`;
   const actions = mode.flip ? `
       <div class="judge">
+        <button class="verdict-icon back judge-btn" id="prevCard" data-action="prev-card" aria-label="Previous card" title="Previous card">${ICONS.back}</button>
         <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">${ICONS.cross}</button>
         <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">${ICONS.check}</button>
       </div>` : `
@@ -308,7 +312,7 @@ function updateQuiz() {
     prompt.classList.add('fade-in');
   }
   $('feedback').innerHTML = quiz.revealed ? feedbackHtml(w) : '';
-  if (mode.flip) return;
+  if (mode.flip) { $('prevCard').disabled = !quiz.done.length; return; }
 
   $('go').textContent = quiz.revealed ? 'Next' : 'Check';
   $('go').dataset.action = quiz.revealed ? 'next' : 'submit';
@@ -413,7 +417,7 @@ function nextWord() {
 }
 
 function advance() {
-  quiz.queue.shift();
+  quiz.done.push(quiz.queue.shift());
   quiz.revealed = false;
   quiz.typed = '';
   quiz.showFront = false;
@@ -436,6 +440,20 @@ function judgeCard(known) {
   // the next card appears front side up without flipping back
   $('card').classList.add('instant');
   advance();
+  void $('card').offsetWidth;
+  $('card').classList.remove('instant');
+}
+
+// Kanji cards: go back one card (front side up); its result is cleared so it can be judged again
+function previousCard() {
+  if (!quiz?.done.length) return;
+  const w = quiz.done.pop();
+  quiz.results.delete(w.id);
+  quiz.queue.unshift(w);
+  quiz.revealed = false;
+  quiz.showFront = false;
+  $('card').classList.add('instant');
+  updateQuiz();
   void $('card').offsetWidth;
   $('card').classList.remove('instant');
 }
@@ -514,6 +532,7 @@ app.addEventListener('click', (e) => {
       else { quiz.showFront = !quiz.showFront; updateQuiz(); }
       break;
     case 'judge': judgeCard(el.dataset.known === '1'); break;
+    case 'prev-card': previousCard(); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
   }
 });
