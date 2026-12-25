@@ -197,12 +197,12 @@ body {
 .typed-copy { position: relative; color: transparent; }
 .typed-mark .verdict-icon {
   position: absolute;
-  left: calc(100% + 10px);
+  left: calc(100% + 8px);
   top: 50%;
-  transform: translateY(-50%) translateY(3px); /* optical: line up with the middle of the letters */
-  width: 30px;
-  height: 30px;
-  font-size: 16px;
+  transform: translateY(-50%) translateY(2px); /* optical: line up with the middle of the letters */
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
 }
 .answer-row input {
   flex: 1;
