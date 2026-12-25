@@ -131,7 +131,7 @@ body {
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 
 /* ---------- stage ---------- */
-.stage { max-width: 560px; margin: 0 auto; padding: 14px 12px calc(88px + env(safe-area-inset-bottom)); }
+.stage { max-width: 560px; margin: 0 auto; padding: 14px 12px calc(24px + env(safe-area-inset-bottom)); }
 /* progress + counter row: sticks under the top bar (negative margins cover the stage padding) */
 .stage-sticky {
   position: sticky;
@@ -219,25 +219,8 @@ body {
 }
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
-/* Check / Next: pinned to the bottom of the screen (the phone keyboard covers it while typing) */
-.action-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 10;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-/* phones: while typing, hide the button (Go on the keyboard checks / moves on) and drop the space
-   reserved for it, so the page is no taller than the screen and Safari has nothing to scroll */
-@media (pointer: coarse) {
-  .stage:has(.answer-row input:focus) .action-bar { display: none; }
-  .stage:has(.answer-row input:focus) { padding-bottom: 12px; }
-}
-.action-bar .btn { display: block; width: 100%; max-width: 536px; margin: 0 auto; font-size: 17px; padding: 13px 16px; }
+/* typing modes: Check / Next sits right under the input (in the page, so it's always visible) */
+.check-btn { display: block; width: 100%; margin-top: 8px; font-size: 17px; padding: 13px 16px; }
 
 /* ---------- flashcard ---------- */
 .fc-wrap { text-align: center; }
@@ -283,7 +266,7 @@ body:has(.flip-mode) .stage { flex: 1; min-height: 0; width: 100%; display: flex
 .fc-wrap.flip-mode { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .fc-wrap.flip-mode .flashcard { flex: 1; height: auto; min-height: 160px; margin-bottom: 32px; }
 /* the buttons sit in the column (not fixed), exactly 32px under the card */
-body:has(.flip-mode) .action-bar { position: static; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap.instant .fc-inner { transition: none; }
 /* typing modes: no flip — the card itself stays put (its background never fades, so its colour
    doesn't change); only the text cross-fades: the prompt out, the answer in */
@@ -402,9 +385,8 @@ body:has(.flip-mode) .action-bar { position: static; padding: 0; background: non
   .wl-romaji, .wl-kana { font-size: 18px; }
   .wl-meaning { font-size: 17px; }
   /* 32px between the bottom controls and the bottom edge of the window */
-  .action-bar { padding-bottom: 32px; }
   body:has(.flip-mode) .stage { padding-bottom: 32px; }
-  .stage { padding-bottom: 120px; } /* room for the taller fixed Check bar */
+  .stage { padding-bottom: 32px; }
   .chips { padding: 16px 24px; }
   .stage { padding-top: 24px; }
   .stage-sticky { margin-top: -24px; padding-top: 24px; }

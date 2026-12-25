@@ -225,7 +225,7 @@ function startQuiz(words, title, setIndex = null) {
 
 function renderQuizShell() {
   const { mode } = quiz;
-  // typing modes: answer input under the card, Check / Next at the bottom;
+  // typing modes: answer input under the card, Check / Next right under it (always visible);
   // Kanji cards: no input, ✗ / ✓ at the bottom
   const answerRow = mode.flip ? '' : `
         <div class="answer-row">
@@ -234,14 +234,14 @@ function renderQuizShell() {
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
           <!-- after Check: an invisible copy of the typed text, so the ✓ / ✗ can sit right after it -->
           <div class="typed-mark" id="typedMark" aria-hidden="true"></div>
-        </div>`;
+        </div>
+        <button class="btn primary check-btn" id="go" data-action="submit">Check</button>`;
   const actions = mode.flip ? `
       <div class="judge">
         <button class="verdict-icon back judge-btn" id="prevCard" data-action="prev-card" aria-label="Previous card" title="Previous card">${ICONS.back}</button>
         <button class="verdict-icon bad judge-btn" data-action="judge" data-known="0" aria-label="Don't know" title="Don't know">${ICONS.cross}</button>
         <button class="verdict-icon ok judge-btn" data-action="judge" data-known="1" aria-label="Know it" title="Know it">${ICONS.check}</button>
-      </div>` : `
-      <button class="btn primary" id="go" data-action="submit">Check</button>`;
+      </div>` : '';
 
   $('stage').innerHTML = `
     <div class="stage-sticky">
@@ -263,7 +263,7 @@ function renderQuizShell() {
       </div>
       ${answerRow}
     </div>
-    <div class="action-bar">${actions}</div>`;
+    ${actions ? `<div class="action-bar">${actions}</div>` : ''}`;
   if (mode.flip) return;
 
   // keep focus (and the phone keyboard) on the input when the button is tapped
