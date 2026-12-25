@@ -228,6 +228,7 @@ function renderQuizShell() {
   // typing modes: answer input under the card, Check / Next right under it (always visible);
   // Kanji cards: no input, ✗ / ✓ at the bottom
   const answerRow = mode.flip ? '' : `
+      <div class="answer-box">
         <div class="answer-row">
           <input id="answer" type="text" lang="${mode.input === 'kana' ? 'ja' : 'en'}"
             placeholder="${mode.input === 'kana' ? 'ひらがな' : 'Type romaji'}"
@@ -235,7 +236,8 @@ function renderQuizShell() {
           <!-- after Check: an invisible copy of the typed text, so the ✓ / ✗ can sit right after it -->
           <div class="typed-mark" id="typedMark" aria-hidden="true"></div>
         </div>
-        <button class="btn primary check-btn" id="go" data-action="submit">Check</button>`;
+        <button class="btn primary check-btn" id="go" data-action="submit">Check</button>
+      </div>`;
   const actions = mode.flip ? `
       <div class="judge">
         <button class="verdict-icon back judge-btn" id="prevCard" data-action="prev-card" aria-label="Previous card" title="Previous card">${ICONS.back}</button>
