@@ -360,7 +360,7 @@ function feedbackHtml(w) {
       ${quiz.mode.flip ? `
         <div class="r-small" lang="ja">${kana}</div>
         <div class="r-romaji-big">${romaji}</div>
-        <div class="r-small">${esc(w.meaning)}</div>` : w.hasKanji ? `
+        <div class="r-small r-meaning-serif">${esc(w.meaning)}</div>` : w.hasKanji ? `
         <div class="r-top">
           <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
           <span class="r-romaji">${romaji}</span>
