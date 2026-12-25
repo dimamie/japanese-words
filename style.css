@@ -228,10 +228,9 @@ body {
   gap: 6px;
   margin-top: 12px;
   padding: 5px;
-  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--muted) 40%, var(--bg));
   border-radius: 14px;
 }
-.answer-box:has(input:focus:not([readonly])) { border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
 .answer-box .answer-row { flex: 1; min-width: 0; }
 .check-btn { flex: none; align-self: stretch; font-size: 16px; padding: 0 18px; border-radius: 10px; }
 
