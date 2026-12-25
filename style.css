@@ -8,7 +8,7 @@
   --accent: #0071e3;
   --accent-text: #ffffff;
   /* green and red tuned to sit with the blue: teal-leaning green, rose-leaning red */
-  --ok: #12c47a;
+  --ok: #28a824;
   --ok-bg: color-mix(in srgb, var(--ok) 18%, transparent);
   --bad: #f2546b;
   --bad-bg: color-mix(in srgb, var(--bad) 18%, transparent);
