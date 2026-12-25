@@ -281,14 +281,14 @@ body:has(.flip-mode) .stage { flex: 1; min-height: 0; width: 100%; display: flex
 body:has(.flip-mode) .action-bar { padding: 0; }
 .fc-wrap.instant .fc-inner { transition: none; }
 /* typing modes: no flip — the two faces are side by side like a carousel: on Check the front card
-   slides out to the left and the answer card slides in from the right (clipped to the card area) */
+   slides out to the left fading out, and the answer card slides in from the right fading in */
 .fc-wrap:not(.flip-mode) .flashcard { cursor: default; overflow: hidden; border-radius: 20px; }
 .fc-wrap:not(.flip-mode) .fc-inner { transform: none !important; transition: none; }
-.fc-wrap:not(.flip-mode) .fc-face { transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+.fc-wrap:not(.flip-mode) .fc-face { transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.35s ease; }
 .fc-wrap:not(.flip-mode) .fc-front { transform: translateX(0); }
-.fc-wrap:not(.flip-mode) .fc-back { transform: translateX(100%); pointer-events: none; }
-.fc-wrap:not(.flip-mode).flipped .fc-front { transform: translateX(-100%); }
-.fc-wrap:not(.flip-mode).flipped .fc-back { transform: translateX(0); pointer-events: auto; }
+.fc-wrap:not(.flip-mode) .fc-back { transform: translateX(100%); opacity: 0; pointer-events: none; }
+.fc-wrap:not(.flip-mode).flipped .fc-front { transform: translateX(-100%); opacity: 0; }
+.fc-wrap:not(.flip-mode).flipped .fc-back { transform: translateX(0); opacity: 1; pointer-events: auto; }
 .fc-wrap.instant .fc-face { transition: none; }
 .fc-wrap.leaving .fc-back { opacity: 0; transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease; }
 .fc-prompt.fade-in { animation: prompt-in 0.4s ease; }
