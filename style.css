@@ -232,7 +232,7 @@ body {
   border-radius: 14px;
 }
 .answer-box .answer-row { flex: 1; min-width: 0; }
-.check-btn { flex: none; align-self: stretch; font-size: 16px; padding: 0 18px; border-radius: 10px; }
+.check-btn { flex: none; align-self: stretch; min-width: 96px; font-size: 16px; padding: 0 24px; border-radius: 10px; }
 
 /* ---------- flashcard ---------- */
 .fc-wrap { text-align: center; }
