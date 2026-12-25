@@ -329,10 +329,11 @@ function updateQuiz() {
   $('typedMark').innerHTML = quiz.revealed
     ? `<span class="typed-copy" lang="${input.lang}">${esc(shown)}${verdictIconHtml(quiz.correct)}</span>`
     : '';
-  // the input keeps focus from word to word, so the phone keyboard stays open
-  // (after Check the typed answer just can't be edited — see the beforeinput handler)
+  // Check closes the phone keyboard (the answer is fully visible); Next opens it again
+  // (nextWord() focuses the input during the tap, which iOS requires to open the keyboard)
   input.value = quiz.revealed ? quiz.typed : '';
-  if (document.activeElement !== input) input.focus({ preventScroll: true });
+  if (quiz.revealed) input.blur();
+  else if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
 // Shrink long prompts so they stay on one line inside the card.
