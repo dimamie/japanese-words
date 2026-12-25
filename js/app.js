@@ -358,8 +358,8 @@ function feedbackHtml(w) {
     ${state && quiz.mode.flip ? `<span class="verdict-icon ${state}" role="img" aria-label="${label}" title="${label}">${icon}</span>` : ''}
     <div class="feedback">
       ${quiz.mode.flip ? `
-        <div class="r-kana-big" lang="ja">${kana}</div>
-        <div class="r-answer"><span class="r-romaji">${romaji}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : w.hasKanji ? `
+        <div class="r-romaji-big">${romaji}</div>
+        <div class="r-answer"><span lang="ja">${kana}</span><span class="r-meaning">${esc(w.meaning)}</span></div>` : w.hasKanji ? `
         <div class="r-top">
           <span class="r-kanji" lang="ja">${esc(w.kanji)}</span>
           <span class="r-romaji">${romaji}</span>
