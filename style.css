@@ -188,6 +188,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 10px 12px;
+  border: 1px solid transparent; /* same box as the input, so the copied text lines up */
   font: inherit;
   font-size: 24px;
   pointer-events: none;
@@ -211,18 +212,19 @@ body {
   font-size: 24px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 0;
+  border: 1px solid var(--line);
   background: transparent;
   color: var(--text);
   text-align: center;
   outline: none;
 }
+.answer-row input:focus { border-color: var(--muted); }
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
-/* typing modes: the input and Check / Next together in a rounded, bordered box */
-.answer-box { margin-top: 12px; padding: 4px 8px 8px; border: 1px solid var(--line); border-radius: 18px; }
-/* typing modes: Check / Next sits right under the input (in the page, so it's always visible) */
-.check-btn { display: block; width: 100%; margin-top: 8px; font-size: 17px; padding: 13px 16px; }
+/* typing modes: bordered input with Check / Next on its right (in the page, so it's always visible) */
+.answer-box { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
+.answer-box .answer-row { flex: 1; min-width: 0; }
+.check-btn { flex: none; font-size: 17px; padding: 0 22px; border-radius: 12px; }
 
 /* ---------- flashcard ---------- */
 .fc-wrap { text-align: center; }
