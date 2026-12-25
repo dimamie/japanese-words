@@ -276,6 +276,7 @@ function renderQuizShell() {
   const input = $('answer');
   // while the answer is shown the typed answer stays as it is (Go / Enter moves on)
   input.addEventListener('beforeinput', (e) => { if (quiz.revealed) e.preventDefault(); });
+  input.addEventListener('focus', () => { if (quiz.revealed && !quiz.leaving) input.blur(); }); // not while the answer shows
   let composing = false;
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; liveConvert(input); });
@@ -332,8 +333,11 @@ function updateQuiz() {
   // Check closes the phone keyboard (the answer is fully visible); Next opens it again
   // (nextWord() focuses the input during the tap, which iOS requires to open the keyboard)
   input.value = quiz.revealed ? quiz.typed : '';
-  if (quiz.revealed) input.blur();
-  else if (document.activeElement !== input) input.focus({ preventScroll: true });
+  input.readOnly = quiz.revealed;
+  if (quiz.revealed) {
+    input.blur();
+    requestAnimationFrame(() => input.blur()); // in case the key / tap that triggered Check refocuses it
+  } else if (document.activeElement !== input) input.focus({ preventScroll: true });
 }
 
 // Shrink long prompts so they stay on one line inside the card.
@@ -403,11 +407,13 @@ function submitAnswer() {
 
 function nextWord() {
   if (!quiz || !quiz.revealed || quiz.leaving) return;
-  // focus right away, inside the tap — iOS only keeps / opens the keyboard for a focus during a user gesture
-  if (!quiz.mode.flip) $('answer').focus({ preventScroll: true });
   // typing modes: fade the answer out first, then show the next word (which fades in)
   if (!quiz.mode.flip && quiz.queue.length > 1) {
     quiz.leaving = true;
+    // focus right away, inside the tap — iOS only opens the keyboard for a focus during a user gesture
+    const input = $('answer');
+    input.readOnly = false;
+    input.focus({ preventScroll: true });
     $('card').classList.add('leaving');
     setTimeout(() => {
       quiz.leaving = false;

@@ -212,13 +212,13 @@ body {
   font-size: 24px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, var(--bg));
   background: transparent;
   color: var(--text);
   text-align: center;
   outline: none;
 }
-.answer-row input:focus { border-color: var(--muted); }
+.answer-row input:focus:not([readonly]) { border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
 .answer-row input::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
 /* typing modes: bordered input with Check / Next on its right (in the page, so it's always visible) */
