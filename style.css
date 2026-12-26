@@ -337,14 +337,14 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .kanji-info-link {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: 14px;
   transform: translateX(-50%);
   font-size: 13px;
   white-space: nowrap;
 }
 /* keep the answer text clear of the link: reserved on the back face whenever the word has a note,
    so nothing shifts when the link appears (front face untouched) */
-.flashcard.has-info .fc-back { padding-bottom: 30px; }
+.flashcard.has-info .fc-back { padding-bottom: 36px; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.55); opacity: 0; transition: opacity 0.25s ease; }
 .sheet {
   position: fixed;
