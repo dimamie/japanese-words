@@ -332,9 +332,9 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .r-small[lang="ja"] { font-weight: 600; margin-bottom: 0; }
 .r-meaning-serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--muted); margin-top: 6px; }
 
-/* Kanji cards: the card flips first (0.45s), then the answer text and the info link fade in */
+/* Kanji cards: the answer text and the info link appear quickly once the card is mostly turned */
 .flip-mode.flipped .fc-back .feedback,
-.flip-mode.flipped .kanji-info-link:not([hidden]) { animation: after-flip 0.3s ease 0.4s both; }
+.flip-mode.flipped .kanji-info-link:not([hidden]) { animation: after-flip 0.1s ease 0.25s both; }
 @keyframes after-flip { from { opacity: 0; } }
 
 /* ---------- kanji info: link on the card + bottom sheet ---------- */
