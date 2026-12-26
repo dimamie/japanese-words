@@ -482,10 +482,8 @@ function openKanjiInfo(w) {
   document.body.insertAdjacentHTML('beforeend', `
     <div class="sheet-backdrop" id="sheetBackdrop" data-action="close-sheet"></div>
     <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetKanji">
-      <div class="sheet-grip" aria-hidden="true"></div>
       <div class="sheet-head">
         <span class="sheet-kanji" id="sheetKanji" lang="ja">${esc(w.kanji)}</span>
-        <span class="sheet-sub"><span lang="ja">${w.readings.map(esc).join(' / ')}</span> · ${esc(w.meaning)}</span>
         <button class="tool sheet-close" data-action="close-sheet" aria-label="Close">${ICONS.close}</button>
       </div>
       <h3>Origin</h3>
