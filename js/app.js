@@ -305,7 +305,7 @@ function updateQuiz() {
   const prompt = $('prompt');
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
-  document.querySelector('.flashcard').classList.toggle('has-info', !!KANJI_INFO[w.kanji]);
+  document.querySelector('.flashcard').classList.toggle('has-info', mode.flip && !!KANJI_INFO[w.kanji]);
 
   // typing modes, next word: the answer card slides out to the left and the new front card slides in
   // from the right (keyframes, so they run together; the faces then sit in their resting positions)
@@ -369,8 +369,8 @@ function verdictIconHtml(correct) {
   return `<span class="verdict-icon ${correct ? 'ok' : 'bad'}" role="img" aria-label="${label}" title="${label}">${correct ? ICONS.check : ICONS.cross}</span>`;
 }
 
-// Basics: history + memory tip for the kanji, opens a bottom sheet. Part of the back face, so it
-// turns into view together with the answer.
+// Kanji cards, Basics: history + memory tip for the kanji, opens a bottom sheet. Part of the back
+// face, so it turns into view together with the answer.
 const infoLinkHtml = (w) => KANJI_INFO[w.kanji]
   ? '<button class="link kanji-info-link" data-action="kanji-info">About this kanji</button>' : '';
 
@@ -393,8 +393,7 @@ function feedbackHtml(w) {
       ${w.hasKanji ? `<div class="r-kanji-small" lang="ja">${esc(w.kanji)}</div>` : ''}
       <div class="r-big"><span ${typedKana ? 'lang="ja"' : ''}>${typedKana ? kana : romaji}</span>${verdictIconHtml(quiz.correct)}</div>
       <div class="r-answer">${typedKana ? `<span class="r-romaji-plain">${romaji}</span>` : kana}${meaning}</div>
-    </div>
-    ${infoLinkHtml(w)}`;
+    </div>`;
 }
 
 function judge(w, value, mode) {
