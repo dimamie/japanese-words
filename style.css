@@ -337,7 +337,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .kanji-info-link {
   position: absolute;
   left: 50%;
-  bottom: 6px;
+  bottom: 8px;
   transform: translateX(-50%);
   padding: 10px 16px; /* bigger tap area; also gives the text its distance from the card edge */
   font-size: 13px;
