@@ -347,7 +347,8 @@ body:has(.flip-mode) .action-bar { padding: 0; }
   font-size: 13px;
   white-space: nowrap;
 }
-.flashcard:has(.kanji-info-link:not([hidden])) .fc-face { padding-bottom: 30px; } /* keep text clear of the link */
+/* keep the answer text clear of the link (back face only, so the kanji on the front never shifts) */
+.flashcard:has(.kanji-info-link:not([hidden])) .fc-back { padding-bottom: 30px; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.55); opacity: 0; transition: opacity 0.25s ease; }
 .sheet {
   position: fixed;
