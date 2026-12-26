@@ -362,7 +362,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 }
 .sheet-open .sheet-backdrop { opacity: 1; }
 .sheet-open .sheet { transform: none; }
-.sheet-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.sheet-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .sheet-kanji { font-family: var(--font-jp); font-size: 48px; font-weight: 600; line-height: 1.1; }
 .sheet-close { flex: none; margin-left: auto; }
 .sheet h3 { margin: 14px 0 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
