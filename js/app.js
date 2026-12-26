@@ -1,4 +1,5 @@
 import { SETS, GROUPS } from './words.js';
+import { KANJI_INFO } from './kanji-info.js';
 import { toHiragana, toRomaji, sameKana } from './kana.js';
 
 const MODES = [
@@ -260,6 +261,8 @@ function renderQuizShell() {
           <div class="fc-face fc-front"><div class="fc-prompt" id="prompt" lang="ja"></div></div>
           <div class="fc-face fc-back" id="feedback"></div>
         </div>
+        <!-- Basics: history + memory tip for the kanji, opens a bottom sheet -->
+        <button class="link kanji-info-link" id="kanjiInfoLink" data-action="kanji-info" hidden>About this kanji</button>
       </div>
       ${answerRow}
     </div>
@@ -304,6 +307,7 @@ function updateQuiz() {
   const prompt = $('prompt');
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
+  $('kanjiInfoLink').hidden = !KANJI_INFO[w.kanji];
 
   // typing modes, next word: the answer card slides out to the left and the new front card slides in
   // from the right (keyframes, so they run together; the faces then sit in their resting positions)
@@ -470,6 +474,39 @@ function previousCard() {
   $('card').classList.remove('instant');
 }
 
+// ---------- kanji info bottom sheet ----------
+function openKanjiInfo(w) {
+  const info = KANJI_INFO[w.kanji];
+  if (!info) return;
+  closeSheet();
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="sheet-backdrop" id="sheetBackdrop" data-action="close-sheet"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetKanji">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <span class="sheet-kanji" id="sheetKanji" lang="ja">${esc(w.kanji)}</span>
+        <span class="sheet-sub"><span lang="ja">${w.readings.map(esc).join(' / ')}</span> · ${esc(w.meaning)}</span>
+        <button class="tool sheet-close" data-action="close-sheet" aria-label="Close">${ICONS.close}</button>
+      </div>
+      <h3>Origin</h3>
+      <p>${esc(info.origin)}</p>
+      <h3>How to remember</h3>
+      <p>${esc(info.tip)}</p>
+    </div>`);
+  // the sheet lives outside #app, so wire its clicks here
+  for (const el of document.querySelectorAll('#sheet [data-action="close-sheet"], #sheetBackdrop')) {
+    el.addEventListener('click', closeSheet);
+  }
+  requestAnimationFrame(() => document.body.classList.add('sheet-open'));
+}
+
+function closeSheet() {
+  if (!$('sheet')) return;
+  document.body.classList.remove('sheet-open');
+  const sheet = $('sheet'), backdrop = $('sheetBackdrop');
+  setTimeout(() => { sheet.remove(); backdrop.remove(); }, 250);
+}
+
 function finishQuiz() {
   const { mode } = quiz;
   const total = quiz.words.length;
@@ -534,6 +571,7 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
+      if (e.target.closest('.kanji-info-link')) break; // the info link sits on the card
       // only Kanji cards flip by tapping; typing modes use Check / Go
       if (!quiz.mode.flip || String(window.getSelection())) break; // (or finishing a text selection)
       if (!quiz.revealed) revealCard();
@@ -541,9 +579,13 @@ app.addEventListener('click', (e) => {
       break;
     case 'judge': judgeCard(el.dataset.known === '1'); break;
     case 'prev-card': previousCard(); break;
+    case 'kanji-info': openKanjiInfo(quiz.queue[0]); break;
+    case 'close-sheet': closeSheet(); break;
     case 'retry-missed': startQuiz(quiz.missed, `${quiz.title} · not known`); break;
   }
 });
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
 // Kanji cards on a computer: Space / Enter flips, → know it, ← don't know
 document.addEventListener('keydown', (e) => {

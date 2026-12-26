@@ -332,6 +332,44 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .r-small[lang="ja"] { font-weight: 600; margin-bottom: 0; }
 .r-meaning-serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--muted); margin-top: 6px; }
 
+/* ---------- kanji info: link on the card + bottom sheet ---------- */
+.kanji-info-link {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.flashcard:has(.kanji-info-link:not([hidden])) .fc-face { padding-bottom: 30px; } /* keep text clear of the link */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.55); opacity: 0; transition: opacity 0.25s ease; }
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  max-width: 560px;
+  max-height: 80vh;
+  margin: 0 auto;
+  overflow: auto;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.sheet-open .sheet-backdrop { opacity: 1; }
+.sheet-open .sheet { transform: none; }
+.sheet-grip { width: 36px; height: 4px; margin: 0 auto 10px; border-radius: 99px; background: var(--line); }
+.sheet-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.sheet-kanji { font-family: var(--font-jp); font-size: 48px; font-weight: 600; line-height: 1.1; }
+.sheet-sub { flex: 1; color: var(--muted); font-size: 15px; }
+.sheet-close { flex: none; }
+.sheet h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.sheet p { margin: 0; font-size: 16px; line-height: 1.5; }
+
 /* ---------- word lists ---------- */
 .word-list {
   list-style: none;
