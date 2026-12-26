@@ -261,8 +261,6 @@ function renderQuizShell() {
           <div class="fc-face fc-front"><div class="fc-prompt" id="prompt" lang="ja"></div></div>
           <div class="fc-face fc-back" id="feedback"></div>
         </div>
-        <!-- Basics: history + memory tip for the kanji, opens a bottom sheet -->
-        <button class="link kanji-info-link" id="kanjiInfoLink" data-action="kanji-info" hidden>About this kanji</button>
       </div>
       ${answerRow}
     </div>
@@ -307,7 +305,6 @@ function updateQuiz() {
   const prompt = $('prompt');
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
-  $('kanjiInfoLink').hidden = !KANJI_INFO[w.kanji] || !quiz.revealed || quiz.showFront; // answer side only
   document.querySelector('.flashcard').classList.toggle('has-info', !!KANJI_INFO[w.kanji]);
 
   // typing modes, next word: the answer card slides out to the left and the new front card slides in
@@ -372,6 +369,11 @@ function verdictIconHtml(correct) {
   return `<span class="verdict-icon ${correct ? 'ok' : 'bad'}" role="img" aria-label="${label}" title="${label}">${correct ? ICONS.check : ICONS.cross}</span>`;
 }
 
+// Basics: history + memory tip for the kanji, opens a bottom sheet. Part of the back face, so it
+// turns into view together with the answer.
+const infoLinkHtml = (w) => KANJI_INFO[w.kanji]
+  ? '<button class="link kanji-info-link" data-action="kanji-info">About this kanji</button>' : '';
+
 function feedbackHtml(w) {
   const kana = `<span lang="ja">${w.readings.map(esc).join(' / ')}</span>`;
   const romaji = w.readings.map((r) => esc(toRomaji(r))).join(' / ');
@@ -383,14 +385,16 @@ function feedbackHtml(w) {
       <div class="r-small" lang="ja">${kana}</div>
       <div class="r-romaji-big">${romaji}</div>
       <div class="r-small r-meaning-serif">${esc(w.meaning)}</div>
-    </div>`;
+    </div>
+    ${infoLinkHtml(w)}`;
   const typedKana = quiz.mode.input === 'kana';
   return `
     <div class="feedback">
       ${w.hasKanji ? `<div class="r-kanji-small" lang="ja">${esc(w.kanji)}</div>` : ''}
       <div class="r-big"><span ${typedKana ? 'lang="ja"' : ''}>${typedKana ? kana : romaji}</span>${verdictIconHtml(quiz.correct)}</div>
       <div class="r-answer">${typedKana ? `<span class="r-romaji-plain">${romaji}</span>` : kana}${meaning}</div>
-    </div>`;
+    </div>
+    ${infoLinkHtml(w)}`;
 }
 
 function judge(w, value, mode) {
@@ -570,7 +574,7 @@ app.addEventListener('click', (e) => {
     case 'submit': submitAnswer(); break;
     case 'next': nextWord(); break;
     case 'flip':
-      if (e.target.closest('.kanji-info-link')) break; // the info link sits on the card
+      if (e.target.closest('.kanji-info-link')) break; // the info link sits on the card's back face
       // only Kanji cards flip by tapping; typing modes use Check / Go
       if (!quiz.mode.flip || String(window.getSelection())) break; // (or finishing a text selection)
       if (!quiz.revealed) revealCard();

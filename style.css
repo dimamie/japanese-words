@@ -339,7 +339,6 @@ body:has(.flip-mode) .action-bar { padding: 0; }
   left: 50%;
   bottom: 8px;
   transform: translateX(-50%);
-  z-index: 2;
   font-size: 13px;
   white-space: nowrap;
 }
