@@ -203,10 +203,10 @@ body {
   margin-top: 12px;
   padding: 5px;
   border: 1px solid color-mix(in srgb, var(--muted) 40%, var(--bg));
-  border-radius: 20px; /* same as the card */
+  border-radius: 14px;
 }
 .answer-box .answer-row { flex: 1; min-width: 0; }
-.check-btn { flex: none; align-self: stretch; min-width: 96px; font-size: 16px; padding: 0 24px; border-radius: 15px; } /* field radius minus its 5px padding */
+.check-btn { flex: none; align-self: stretch; min-width: 96px; font-size: 16px; padding: 0 24px; border-radius: 10px; }
 
 /* ---------- flashcard ---------- */
 .fc-wrap { text-align: center; }
