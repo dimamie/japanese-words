@@ -308,6 +308,7 @@ function updateQuiz() {
   prompt.textContent = PROMPT[mode.id](w);
   fitPrompt(prompt);
   $('kanjiInfoLink').hidden = !KANJI_INFO[w.kanji] || !quiz.revealed || quiz.showFront; // answer side only
+  document.querySelector('.flashcard').classList.toggle('has-info', !!KANJI_INFO[w.kanji]);
 
   // typing modes, next word: the answer card slides out to the left and the new front card slides in
   // from the right (keyframes, so they run together; the faces then sit in their resting positions)
