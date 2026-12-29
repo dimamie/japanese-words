@@ -127,6 +127,8 @@ body {
   cursor: pointer;
 }
 .mode-select:has(select:focus-visible) .mode-current { text-decoration: underline; }
+.chip-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+.chip.active .chip-count { color: inherit; opacity: 0.6; }
 .chip-done { font-size: 13px; color: var(--ok); }
 .chip-divider { flex: none; align-self: stretch; width: 1px; margin: 4px 4px; background: var(--line); }
 

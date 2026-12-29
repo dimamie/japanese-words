@@ -66,7 +66,7 @@ const wordsFor = (words, mode) => (mode.needsKanji ? words.filter((w) => w.hasKa
 const romajiOf = (w) => toRomaji(w.kana);
 const savedSetIndex = () => Math.max(0, SETS.findIndex((s) => s.id === settings.set));
 
-let selection = { kind: 'set', index: savedSetIndex() }; // or { kind: 'random' }
+let selection = { kind: 'set', index: savedSetIndex() }; // or { kind: 'random' } / { kind: 'completed' }
 let quiz = null;
 const sessions = new Map(); // "mode:set" -> quiz, so switching chips keeps each set where you left it
 const sessionKey = () =>
@@ -101,7 +101,11 @@ function renderChips({ smooth = false } = {}) {
   const chip = (active, attrs, content) =>
     `<button class="chip ${active ? 'active' : ''}" role="tab" aria-selected="${active}" ${attrs}>${content}</button>`;
 
-  let html = chip(selection.kind === 'random', 'data-action="select-random"', 'Random 50');
+  // every word from the sets finished with all words known (✓) in this mode
+  const completedCount = completedWords(mode).length;
+  let html = chip(selection.kind === 'completed', 'data-action="select-completed"',
+    `Completed <span class="chip-count">${completedCount}</span>`);
+  html += chip(selection.kind === 'random', 'data-action="select-random"', 'Random 50');
   html += '<span class="chip-divider" aria-hidden="true"></span>';
   GROUPS.forEach((g, gi) => {
     if (gi > 0) html += '<span class="chip-divider" aria-hidden="true"></span>';
@@ -156,9 +160,19 @@ function startPractice() {
   if (selection.kind === 'set') {
     const s = SETS[selection.index];
     startQuiz(s.words, s.name, selection.index);
+  } else if (selection.kind === 'completed') {
+    startQuiz(completedWords(mode), 'Completed');
   } else {
     startQuiz(shuffle(wordsFor(ALL_WORDS, mode)).slice(0, 50), 'Random 50');
   }
+}
+
+// Words from every set finished at 100% in this mode, without duplicates
+function completedWords(mode) {
+  const best = progress[mode.id] || {};
+  const seen = new Set();
+  return wordsFor(SETS.filter((s) => best[s.id] === 100).flatMap((s) => s.words), mode)
+    .filter((w) => !seen.has(w.id) && seen.add(w.id));
 }
 
 // Progress through the round: answered words / all words.
@@ -202,7 +216,9 @@ function startQuiz(words, title, setIndex = null) {
   const pool = wordsFor(words, mode);
   if (!pool.length) {
     quiz = null;
-    $('stage').innerHTML = `<p class="empty muted">No words to practice here.</p>`;
+    $('stage').innerHTML = `<p class="empty muted">${selection.kind === 'completed'
+      ? 'Finish a set with every word known to collect its words here.'
+      : 'No words to practice here.'}</p>`;
     return;
   }
   quiz = {
@@ -567,6 +583,7 @@ app.addEventListener('click', (e) => {
   switch (el.dataset.action) {
     case 'select-set': select({ kind: 'set', index: Number(el.dataset.set) }); break;
     case 'select-random': select({ kind: 'random' }); break;
+    case 'select-completed': select({ kind: 'completed' }); break;
     case 'restart': startPractice(); break;
     case 'list': renderList(); break;
     case 'resume': renderQuizShell(); updateQuiz(); break;
