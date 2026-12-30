@@ -101,18 +101,21 @@ function renderChips({ smooth = false } = {}) {
   const chip = (active, attrs, content) =>
     `<button class="chip ${active ? 'active' : ''}" role="tab" aria-selected="${active}" ${attrs}>${content}</button>`;
 
-  // every word from the sets finished with all words known (✓) in this mode
-  const completedCount = completedWords(mode).length;
-  let html = chip(selection.kind === 'completed', 'data-action="select-completed"',
-    `Completed <span class="chip-count">${completedCount}</span>`);
-  html += chip(selection.kind === 'random', 'data-action="select-random"', 'Random 50');
-  html += '<span class="chip-divider" aria-hidden="true"></span>';
+  // Type hiragana: "Completed" (words of the ✓ sets) first; Type romaji: "Random 50" first
+  let html = '';
+  if (mode.id === 'hiragana') {
+    html += chip(selection.kind === 'completed', 'data-action="select-completed"',
+      `Completed <span class="chip-count">${completedWords(mode).length}</span>`);
+  }
+  if (mode.id === 'kana') html += chip(selection.kind === 'random', 'data-action="select-random"', 'Random 50');
+  if (html) html += '<span class="chip-divider" aria-hidden="true"></span>';
   GROUPS.forEach((g, gi) => {
     if (gi > 0) html += '<span class="chip-divider" aria-hidden="true"></span>';
     SETS.forEach((s, i) => {
       if (s.group !== g.id) return;
       const score = best[s.id];
-      const mark = score === 100 ? `<span class="chip-done">${ICONS.check}</span>` : '';
+      // completed status is shown only in Type hiragana
+      const mark = mode.id === 'hiragana' && score === 100 ? `<span class="chip-done">${ICONS.check}</span>` : '';
       html += chip(
         selection.kind === 'set' && selection.index === i,
         `data-action="select-set" data-set="${i}"`,
@@ -590,6 +593,11 @@ app.addEventListener('change', (e) => {
   if (e.target.id !== 'modeSelect' || e.target.value === settings.mode) return;
   settings.mode = e.target.value;
   store.set('settings', settings);
+  // Completed exists only in Type hiragana, Random 50 only in Type romaji
+  if ((selection.kind === 'completed' && settings.mode !== 'hiragana') ||
+      (selection.kind === 'random' && settings.mode !== 'kana')) {
+    selection = { kind: 'set', index: savedSetIndex() };
+  }
   renderChips();
   openPractice();
 });
