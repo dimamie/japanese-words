@@ -208,10 +208,10 @@ function renderList() {
           ${wordRowHtml(w)}
         </li>`).join('')}
     </ul>
-    ${selection.kind === 'set' ? completeButtonHtml(SETS[selection.index]) : ''}`;
+    ${selection.kind === 'set' && currentMode().id === 'hiragana' ? completeButtonHtml(SETS[selection.index]) : ''}`;
 }
 
-// Sets only: mark the set as completed in the current mode (✓ on its chip, its words join "Completed"), or undo
+// Sets, Type hiragana only: mark the set as completed (✓ on its chip, its words join "Completed"), or undo
 function completeButtonHtml(set) {
   const done = (progress[currentMode().id] || {})[set.id] === 100;
   return `<button class="btn ghost list-complete" data-action="toggle-complete">${done ? 'Mark as not completed' : 'Mark as completed'}</button>`;
