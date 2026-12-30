@@ -374,6 +374,7 @@ body:has(.flip-mode) .action-bar { padding: 0; }
 .sheet p { margin: 0; font-size: 16px; line-height: 1.5; }
 
 /* ---------- word lists ---------- */
+.list-complete { display: block; width: 100%; margin-top: 16px; }
 .word-list {
   list-style: none;
   margin: 0;

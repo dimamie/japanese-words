@@ -207,7 +207,24 @@ function renderList() {
         <li>
           ${wordRowHtml(w)}
         </li>`).join('')}
-    </ul>`;
+    </ul>
+    ${selection.kind === 'set' ? completeButtonHtml(SETS[selection.index]) : ''}`;
+}
+
+// Sets only: mark the set as completed in the current mode (✓ on its chip, its words join "Completed"), or undo
+function completeButtonHtml(set) {
+  const done = (progress[currentMode().id] || {})[set.id] === 100;
+  return `<button class="btn ghost list-complete" data-action="toggle-complete">${done ? 'Mark as not completed' : 'Mark as completed'}</button>`;
+}
+
+function toggleComplete() {
+  const set = SETS[selection.index];
+  const byMode = (progress[currentMode().id] ||= {});
+  if (byMode[set.id] === 100) delete byMode[set.id];
+  else byMode[set.id] = 100;
+  store.set('progress', progress);
+  renderChips();
+  renderList();
 }
 
 // ---------- quiz ----------
@@ -584,6 +601,7 @@ app.addEventListener('click', (e) => {
     case 'select-set': select({ kind: 'set', index: Number(el.dataset.set) }); break;
     case 'select-random': select({ kind: 'random' }); break;
     case 'select-completed': select({ kind: 'completed' }); break;
+    case 'toggle-complete': toggleComplete(); break;
     case 'restart': startPractice(); break;
     case 'list': renderList(); break;
     case 'resume': renderQuizShell(); updateQuiz(); break;
